@@ -1623,6 +1623,117 @@
   }
 }
 
+    
+/* BRAND SHOWCASE */
+.brand-showcase {
+  margin: 42px 0;
+  padding: 26px 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.045),
+    rgba(255,255,255,.012)
+  );
+}
+
+.brand-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.brand-heading > span {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--silver);
+}
+
+.brand-heading h2 {
+  margin: 10px 0 6px;
+  font-size: clamp(24px, 5vw, 32px);
+  color: var(--cream);
+  letter-spacing: -1px;
+}
+
+.brand-heading h2 em {
+  color: var(--silver);
+  font-style: normal;
+}
+
+.brand-heading p,
+.brand-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.brand-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.brand-item {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+  color: var(--cream);
+  font-size: 17px;
+  font-weight: 600;
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.brand-item:active {
+  background: rgba(255,255,255,.08);
+  border-color: var(--silver);
+}
+
+.apple-brand {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -.7px;
+}
+
+.samsung-brand {
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+
+.pixel-brand {
+  font-size: 15px;
+  letter-spacing: -.5px;
+}
+
+.more-brands {
+  flex-direction: column;
+  gap: 3px;
+  color: var(--silver);
+}
+
+.more-brands span {
+  font-size: 23px;
+  font-weight: 300;
+}
+
+.more-brands small {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.brand-note {
+  text-align: center;
+  margin: 17px 0 0;
+}
+
+@media (min-width: 650px) {
+  .brand-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+
   </style>
 </head>
 
