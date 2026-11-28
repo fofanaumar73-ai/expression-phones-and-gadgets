@@ -1733,6 +1733,73 @@
   }
 }
 
+    
+/* GOLDEN WHATSAPP FLOATING BUTTON */
+.floating-whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+
+  border: 1px solid rgba(201,164,92,.7);
+  border-radius: 50%;
+  background: rgba(15,14,12,.88);
+
+  box-shadow:
+    0 0 12px rgba(201,164,92,.35),
+    0 0 28px rgba(201,164,92,.2),
+    inset 0 0 12px rgba(201,164,92,.1);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.floating-whatsapp img {
+  width: 29px;
+  height: 29px;
+  display: block;
+  filter: drop-shadow(0 0 5px rgba(201,164,92,.65));
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow:
+    0 0 18px rgba(201,164,92,.55),
+    0 0 38px rgba(201,164,92,.3);
+}
+
+.floating-whatsapp:active {
+  transform: scale(.94);
+}
+
+@media (max-width: 600px) {
+  .floating-whatsapp {
+    right: 16px;
+    bottom: calc(94px + env(safe-area-inset-bottom, 0px));
+    width: 54px;
+    height: 54px;
+  }
+
+  .floating-whatsapp img {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-whatsapp {
+    transition: none;
+  }
+}
+
+
 
   </style>
 </head>
@@ -2106,6 +2173,22 @@
 </section>
 
 </section> <!-- END HOME SCREEN -->
+
+      
+<!-- FLOATING WHATSAPP BUTTON -->
+<a
+  href="https://wa.me/2347044021480?text=Hello%20Expression%20Phone%2C%20I%20need%20some%20assistance."
+  class="floating-whatsapp"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with Expression Phone on WhatsApp"
+>
+  <img
+    src="https://cdn.simpleicons.org/whatsapp/C9A45C"
+    alt="WhatsApp"
+  >
+</a>
+
 
     
 <!-- EXPLORE SCREEN -->
