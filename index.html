@@ -4093,7 +4093,7 @@ function createProductCard(product) {
         <button
           class="wishlist-button ${isSaved ? "selected" : ""}"
           onclick="toggleWishlist(${product.id})"
-          aria-label="Add ${product.name} to wishlist"
+          aria-label="${isSaved ? "Remove" : "Add"} ${product.name} ${isSaved ? "from" : "to"} wishlist"
         >
           ${isSaved ? "♥" : "♡"}
         </button>
