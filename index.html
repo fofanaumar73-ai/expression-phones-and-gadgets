@@ -2573,99 +2573,43 @@ body > .screen {
   }
 }
     
-/* EXPLORE PORTRAIT PRODUCT SHOWCASE */
-
-.explore-hero-visual {
-  position: relative;
-  width: min(100%, 390px);
-  height: 440px;
-  margin: 25px auto 30px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 25px;
-
-  background:
-    radial-gradient(circle at 50% 45%,rgba(227,41,48,.22),transparent 60%),
-    #111114;
-
-  box-shadow: 0 20px 55px rgba(0,0,0,.35);
-}
-
-.explore-hero-image {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center;
-}
-
-.explore-image-caption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 45px 20px 20px;
-
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(0,0,0,.88)
-  );
-}
-
-.explore-image-caption span {
-  color: #ff686f;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.explore-image-caption p {
-  margin-top: 7px;
-  color: white;
-  font: 700 19px "Manrope",sans-serif;
-}
-
 
 /* =========================================
-   EXPRESSION PHONE — FULL BLEED EXPLORE HERO
+   EXPRESSION PHONE — FULL-BLEED EXPLORE HERO
 ========================================= */
 
 #explore {
   position: relative;
   isolation: isolate;
-  display: block !important;
 
-  width: 100vw !important;
-  max-width: none !important;
-  margin-left: calc(50% - 50vw) !important;
-
-  padding: 85px clamp(24px, 9vw, 130px) 55px !important;
-  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
 
   min-height: 760px;
-  overflow: hidden;
+  padding: 85px clamp(24px, 9vw, 130px) 55px;
 
+  overflow: hidden;
+  box-sizing: border-box;
   background: #09090b;
 }
 
-/* FULL-WIDTH SHOP IMAGE */
+/* Full-width background photograph */
 
-#explore .explore-hero-visual {
-  position: absolute !important;
-  inset: 0 !important;
-
+#explore > .explore-hero-visual {
+  position: absolute;
+  inset: 0;
   z-index: -2;
 
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-
-  margin: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
+  width: 100%;
+  height: 100%;
+  margin: 0;
 
   overflow: hidden;
+  border: 0;
+  border-radius: 0;
   background: #09090b;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 
 #explore .explore-hero-image {
@@ -2675,14 +2619,13 @@ body > .screen {
 
   object-fit: cover;
   object-position: center 48%;
-
   border: 0;
   border-radius: 0;
 
   transform: scale(1.015);
 }
 
-/* DARK EDITORIAL OVERLAY */
+/* Dark overlay */
 
 #explore::before {
   content: "";
@@ -2694,21 +2637,21 @@ body > .screen {
   background:
     linear-gradient(
       90deg,
-      rgba(5,5,8,.96) 0%,
-      rgba(8,5,8,.86) 34%,
-      rgba(8,5,8,.58) 66%,
+      rgba(5,5,8,.94) 0%,
+      rgba(8,5,8,.82) 38%,
+      rgba(8,5,8,.56) 72%,
       rgba(5,5,8,.38) 100%
     ),
     linear-gradient(
       0deg,
       #09090b 0%,
-      rgba(9,9,11,.12) 32%,
-      rgba(9,9,11,.12) 75%,
-      rgba(9,9,11,.50) 100%
+      rgba(9,9,11,.12) 35%,
+      rgba(9,9,11,.15) 78%,
+      rgba(9,9,11,.45) 100%
     );
 }
 
-/* KEEP ALL CONTENT ABOVE IMAGE */
+/* Keep Explore content above the photograph */
 
 #explore > :not(.explore-hero-visual) {
   position: relative;
@@ -2729,15 +2672,12 @@ body > .screen {
   margin: 30px 0;
 }
 
-#explore .explore-filter-heading {
-  max-width: 850px;
-}
-
+#explore .explore-filter-heading,
 #explore .catalogue-filters {
   max-width: 850px;
 }
 
-/* COLLECTION STARTS BELOW HERO */
+/* Product collection */
 
 #explore .catalogue-toolbar {
   margin-top: 100px;
@@ -2749,12 +2689,12 @@ body > .screen {
   width: 100%;
 }
 
-/* MOBILE */
+/* Mobile */
 
 @media (max-width: 650px) {
   #explore {
     min-height: 790px;
-    padding: 65px 19px 40px !important;
+    padding: 65px 19px 40px;
   }
 
   #explore .explore-hero-image {
@@ -2765,8 +2705,8 @@ body > .screen {
     background:
       linear-gradient(
         90deg,
-        rgba(5,5,8,.90),
-        rgba(5,5,8,.63)
+        rgba(5,5,8,.91),
+        rgba(5,5,8,.66)
       ),
       linear-gradient(
         0deg,
@@ -2783,7 +2723,6 @@ body > .screen {
     margin-top: 100px;
   }
 }
-
 
 
   </style>
@@ -3203,22 +3142,17 @@ body > .screen {
 <!-- EXPLORE SCREEN -->
 <section class="screen" id="explore">
 
-  <div class="explore-intro">
-    <p class="welcome">THE EXPRESSION COLLECTION</p>
-
-    
-<div class="explore-hero-visual">
+  <!-- Full-width Explore background image -->
+<div class="explore-hero-visual" aria-hidden="true">
   <img
     src="assets/explore-hero.jpg"
-    alt="Premium smartphones showcased in a dramatic red-lit studio"
+    alt=""
     class="explore-hero-image"
   >
-  <div class="explore-image-caption">
-    <span>EXPRESSION PHONE</span>
-    <p>Technology. Elevated.</p>
-  </div>
 </div>
 
+  <div class="explore-intro">
+    <p class="welcome">THE EXPRESSION COLLECTION</p>
 
     <h1 class="hero-title">
       Find your <span>next upgrade.</span>
