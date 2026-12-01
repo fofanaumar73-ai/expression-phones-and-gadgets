@@ -2641,23 +2641,43 @@ body > .screen {
 
 
     
-<!-- EXPLORE SCREEN -->
 
+<!-- EXPLORE SCREEN -->
 <section class="screen" id="explore">
 
-  <p class="welcome">DISCOVER SOMETHING NEW</p>
+  <div class="explore-intro">
+    <p class="welcome">THE EXPRESSION COLLECTION</p>
 
-  <h1 class="hero-title">
-    Explore <span>devices.</span>
-  </h1>
+    <h1 class="hero-title">
+      Find your <span>next upgrade.</span>
+    </h1>
 
-  <p class="hero-description">
-    Discover smartphones, accessories, smartwatches and more.
-    Find the technology that fits your lifestyle.
-  </p>
+    <p class="hero-description">
+      Thoughtfully selected smartphones, accessories and everyday
+      technology. Explore the collection and find what fits you.
+    </p>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="explore-search">
+    <span class="explore-search-icon">⌕</span>
+    <input
+      type="search"
+      id="productSearch"
+      placeholder="Search phones, accessories and more..."
+      aria-label="Search products"
+    >
+    <span class="search-shortcut">SEARCH</span>
+  </div>
+
+  <!-- CATEGORY FILTERS -->
+  <div class="explore-filter-heading">
+    <span>EXPLORE BY CATEGORY</span>
+    <span>01 — 05</span>
+  </div>
 
   <div class="catalogue-filters" id="catalogueFilters">
-    <button class="filter-button active" data-filter="All">All</button>
+    <button class="filter-button active" data-filter="All">All products</button>
     <button class="filter-button" data-filter="Smartphones">Phones</button>
     <button class="filter-button" data-filter="Accessories">Accessories</button>
     <button class="filter-button" data-filter="Smartwatches">Watches</button>
@@ -2665,9 +2685,36 @@ body > .screen {
     <button class="filter-button" data-filter="Gaming">Gaming</button>
   </div>
 
-  <div class="product-grid" id="allProducts"></div>
+  <!-- CATALOGUE TOOLBAR -->
+  <div class="catalogue-toolbar">
+    <div class="catalogue-result">
+      <span class="catalogue-result-label">THE COLLECTION</span>
+      <p><strong id="productCount">0</strong> products</p>
+    </div>
+
+    <label class="catalogue-sort">
+      <span>Sort by</span>
+      <select id="productSort" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="newest">Newest</option>
+        <option value="price-low">Price: Low to high</option>
+        <option value="price-high">Price: High to low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- PRODUCT COLLECTION -->
+  <div class="product-grid editorial-product-grid" id="allProducts"></div>
+
+  <div class="explore-bottom-note">
+    <span class="explore-note-line"></span>
+    <p>EXPERIENCE MORE. CONNECT BETTER.</p>
+    <span class="explore-note-line"></span>
+  </div>
 
 </section>
+
 
 
       <!-- WISHLIST SCREEN -->
