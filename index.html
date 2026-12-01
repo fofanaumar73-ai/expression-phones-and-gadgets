@@ -2724,6 +2724,387 @@ body > .screen {
   }
 }
 
+    
+/* =========================================
+   EXPRESSION PHONE — SHOPPING BAG
+========================================= */
+
+.cart-page {
+  width: 100%;
+}
+
+.cart-heading {
+  margin-bottom: 38px;
+}
+
+.cart-title {
+  color: #fff;
+  font: 800 clamp(34px,5vw,55px)/1.12 "Manrope",sans-serif;
+  letter-spacing: -2px;
+}
+
+.cart-title span {
+  color: #c4c5cd;
+}
+
+.cart-subtitle {
+  margin-top: 12px;
+  color: #92939d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.65fr) minmax(260px,.8fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.cart-items-panel,
+.cart-summary {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 21px;
+  background: linear-gradient(145deg,#17171b,#101013);
+}
+
+.cart-items-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.cart-items-heading h2,
+.cart-summary h2 {
+  color: #fff;
+  font: 700 18px "Manrope",sans-serif;
+}
+
+.cart-items-heading span {
+  color: #92939d;
+  font-size: 11px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 105px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 17px;
+  padding: 21px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.cart-item-image {
+  width: 105px;
+  height: 110px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 14px;
+  background: #202026;
+}
+
+.cart-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-category {
+  color: #ff777d;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.cart-item-name {
+  margin-top: 7px;
+  color: #fff;
+  font: 700 13px/1.5 "Manrope",sans-serif;
+}
+
+.cart-item-price {
+  margin-top: 7px;
+  color: #c4c5cd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 13px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  background: rgba(255,255,255,.035);
+}
+
+.cart-quantity button {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 7px;
+  color: white;
+  background: rgba(255,255,255,.08);
+  font-size: 15px;
+}
+
+.cart-quantity button:hover {
+  background: rgba(227,41,48,.3);
+}
+
+.cart-quantity span {
+  min-width: 15px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cart-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 13px;
+}
+
+.cart-line-total {
+  color: #fff;
+  font: 800 13px "Manrope",sans-serif;
+  white-space: nowrap;
+}
+
+.cart-remove {
+  padding: 5px 0;
+  border: 0;
+  color: #ff777d;
+  background: transparent;
+  font-size: 10px;
+}
+
+.cart-remove:hover {
+  color: white;
+}
+
+.cart-continue {
+  margin-top: 21px;
+  padding: 9px 0;
+  border: 0;
+  color: #c4c5cd;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.cart-continue:hover {
+  color: #ff777d;
+}
+
+/* EMPTY CART */
+
+.cart-empty {
+  padding: 55px 15px;
+  text-align: center;
+}
+
+.cart-empty-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(227,41,48,.3);
+  border-radius: 20px;
+  color: #ff777d;
+  background: rgba(227,41,48,.09);
+  font-size: 29px;
+}
+
+.cart-empty h3 {
+  color: white;
+  font: 700 19px "Manrope",sans-serif;
+}
+
+.cart-empty p {
+  max-width: 280px;
+  margin: 9px auto 20px;
+  color: #92939d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.cart-empty .primary-button {
+  margin: auto;
+}
+
+/* ORDER SUMMARY */
+
+.cart-summary {
+  position: sticky;
+  top: 105px;
+}
+
+.cart-summary-label {
+  margin-bottom: 12px;
+  color: #ff777d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.cart-summary h2 {
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+.cart-summary-row,
+.cart-summary-total {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  color: #92939d;
+  font-size: 11px;
+}
+
+.cart-summary-row strong {
+  color: white;
+  font-size: 12px;
+}
+
+.cart-delivery-note {
+  max-width: 120px;
+  color: #c4c5cd;
+  text-align: right;
+  line-height: 1.5;
+}
+
+.cart-summary-total {
+  align-items: center;
+  margin-top: 7px;
+  padding: 19px 0;
+  border-bottom: 0;
+  color: white;
+  font-weight: 700;
+}
+
+.cart-summary-total strong {
+  color: white;
+  font: 800 20px "Manrope",sans-serif;
+}
+
+.cart-checkout-button {
+  width: 100%;
+  min-height: 51px;
+  margin-top: 12px;
+  padding: 0 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(130deg,#f13c44,#b8141d);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  cursor: pointer;
+}
+
+.cart-checkout-button:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+
+.cart-checkout-button:not(:disabled):hover {
+  filter: brightness(1.12);
+}
+
+.cart-summary-footnote {
+  margin-top: 14px;
+  color: #777781;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* CART NAV COUNT */
+
+.cart-nav-count {
+  position: absolute;
+  top: 2px;
+  right: 12px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: none;
+  place-items: center;
+  border-radius: 20px;
+  color: white;
+  background: #e32930;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.nav-item {
+  position: relative;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 800px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 500px) {
+  .cart-items-panel,
+  .cart-summary {
+    padding: 17px;
+    border-radius: 17px;
+  }
+
+  .cart-item {
+    grid-template-columns: 76px minmax(0,1fr);
+    gap: 12px;
+  }
+
+  .cart-item-image {
+    width: 76px;
+    height: 88px;
+  }
+
+  .cart-item-right {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-line-total {
+    font-size: 12px;
+  }
+
+  .cart-item-name {
+    font-size: 12px;
+  }
+}
+
 
   </style>
 </head>
@@ -3233,19 +3614,86 @@ body > .screen {
         </div>
       </section>
 
-      <!-- CART SCREEN -->
+     
+<!-- CART SCREEN -->
+<section class="screen" id="cart">
 
-      <section class="screen" id="cart">
-        <div class="screen-message">
-          <div class="big-icon">▢</div>
-          <h2>Your shopping bag</h2>
-          <p>Let's find something you'll love.</p>
+  <div class="cart-page">
 
-          <button class="primary-button" type="button" onclick="navigate('explore')">
-            START EXPLORING
-          </button>
+    <div class="cart-heading">
+      <p class="welcome">YOUR EXPRESSION SELECTION</p>
+      <h1 class="cart-title">Your shopping <span>bag.</span></h1>
+      <p class="cart-subtitle">
+        Your selected devices and accessories, all in one place.
+      </p>
+    </div>
+
+    <div class="cart-layout">
+
+      <!-- CART ITEMS -->
+      <div class="cart-items-panel">
+
+        <div class="cart-items-heading">
+          <h2>Your items</h2>
+          <span id="cartItemCount">0 items</span>
         </div>
-      </section>
+
+        <div id="cartItems">
+          <!-- Cart products are rendered here -->
+        </div>
+
+        <button
+          class="cart-continue"
+          type="button"
+          onclick="navigate('explore')"
+        >
+          ← CONTINUE SHOPPING
+        </button>
+
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <aside class="cart-summary">
+
+        <p class="cart-summary-label">ORDER SUMMARY</p>
+        <h2>Order total</h2>
+
+        <div class="cart-summary-row">
+          <span>Items subtotal</span>
+          <strong id="cartSubtotal">₦0</strong>
+        </div>
+
+        <div class="cart-summary-row">
+          <span>Delivery</span>
+          <span class="cart-delivery-note">Calculated at checkout</span>
+        </div>
+
+        <div class="cart-summary-total">
+          <span>Subtotal</span>
+          <strong id="cartTotal">₦0</strong>
+        </div>
+
+        <button
+          class="cart-checkout-button"
+          type="button"
+          onclick="startCheckout()"
+          id="checkoutButton"
+          disabled
+        >
+          PROCEED TO CHECKOUT <span>→</span>
+        </button>
+
+        <p class="cart-summary-footnote">
+          Secure checkout and delivery options will be available in the next stage.
+        </p>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+</section>
 
       <!-- ACCOUNT SCREEN -->
 
@@ -3576,8 +4024,33 @@ document.querySelectorAll(".category").forEach(category => {
   });
 });
 
-// ADD TO CART
 
+// =========================================
+// EXPRESSION PHONE — SHOPPING CART
+// =========================================
+
+// Restore saved cart when the page loads
+try {
+  const savedCart = localStorage.getItem("expressionPhoneCart");
+  if (savedCart) {
+    const parsedCart = JSON.parse(savedCart);
+    if (Array.isArray(parsedCart)) cart = parsedCart;
+  }
+} catch (error) {
+  console.warn("Could not restore saved cart:", error);
+  cart = [];
+}
+
+// Save cart to this device
+function saveCart() {
+  try {
+    localStorage.setItem("expressionPhoneCart", JSON.stringify(cart));
+  } catch (error) {
+    console.warn("Could not save cart:", error);
+  }
+}
+
+// Add product
 function addToCart(productId) {
   const product = products.find(item => item.id === productId);
 
@@ -3588,11 +4061,183 @@ function addToCart(productId) {
   if (existingItem) {
     existingItem.quantity += 1;
   } else {
-    cart.push({ ...product, quantity: 1 });
+    cart.push({
+      ...product,
+      quantity: 1
+    });
   }
 
-  alert(product.name + " added to your bag.");
+  saveCart();
+  renderCart();
+
+  // Small confirmation without interrupting shopping
+  const button = event?.currentTarget;
+
+  if (button) {
+    const originalText = button.textContent;
+    button.textContent = "ADDED ✓";
+
+    setTimeout(() => {
+      button.textContent = originalText;
+    }, 1000);
+  }
 }
+
+// Change quantity
+function updateCartQuantity(productId, change) {
+  const item = cart.find(product => product.id === productId);
+
+  if (!item) return;
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    removeFromCart(productId);
+    return;
+  }
+
+  saveCart();
+  renderCart();
+}
+
+// Remove product
+function removeFromCart(productId) {
+  cart = cart.filter(item => item.id !== productId);
+
+  saveCart();
+  renderCart();
+}
+
+// Calculate number of units
+function getCartCount() {
+  return cart.reduce((total, item) => total + item.quantity, 0);
+}
+
+// Render shopping bag
+function renderCart() {
+  const container = document.getElementById("cartItems");
+  const countElement = document.getElementById("cartItemCount");
+  const subtotalElement = document.getElementById("cartSubtotal");
+  const totalElement = document.getElementById("cartTotal");
+  const checkoutButton = document.getElementById("checkoutButton");
+  const navCount = document.getElementById("cartNavCount");
+
+  const itemCount = getCartCount();
+
+  const subtotal = cart.reduce(
+    (total, item) => total + (item.price * item.quantity),
+    0
+  );
+
+  if (countElement) {
+    countElement.textContent =
+      `${itemCount} ${itemCount === 1 ? "item" : "items"}`;
+  }
+
+  if (subtotalElement) {
+    subtotalElement.textContent = formatPrice(subtotal);
+  }
+
+  if (totalElement) {
+    totalElement.textContent = formatPrice(subtotal);
+  }
+
+  if (checkoutButton) {
+    checkoutButton.disabled = cart.length === 0;
+  }
+
+  if (navCount) {
+    navCount.textContent = itemCount > 99 ? "99+" : itemCount;
+    navCount.style.display = itemCount > 0 ? "grid" : "none";
+  }
+
+  if (!container) return;
+
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">▢</div>
+        <h3>Your bag is waiting.</h3>
+        <p>
+          You haven't added anything yet.
+          Discover something you'll love.
+        </p>
+        <button
+          class="primary-button"
+          type="button"
+          onclick="navigate('explore')"
+        >
+          EXPLORE PRODUCTS →
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <article class="cart-item">
+
+      <div class="cart-item-image">
+        <img
+          src="${item.image}"
+          alt="${item.name}"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="cart-item-details">
+        <p class="cart-item-category">${item.category}</p>
+
+        <h3 class="cart-item-name">${item.name}</h3>
+
+        <p class="cart-item-price">
+          ${formatPrice(item.price)}
+        </p>
+
+        <div class="cart-quantity">
+          <button
+            type="button"
+            onclick="updateCartQuantity(${item.id}, -1)"
+            aria-label="Decrease quantity"
+          >−</button>
+
+          <span>${item.quantity}</span>
+
+          <button
+            type="button"
+            onclick="updateCartQuantity(${item.id}, 1)"
+            aria-label="Increase quantity"
+          >+</button>
+        </div>
+      </div>
+
+      <div class="cart-item-right">
+        <strong class="cart-line-total">
+          ${formatPrice(item.price * item.quantity)}
+        </strong>
+
+        <button
+          class="cart-remove"
+          type="button"
+          onclick="removeFromCart(${item.id})"
+        >
+          Remove
+        </button>
+      </div>
+
+    </article>
+  `).join("");
+}
+
+// Temporary checkout placeholder
+function startCheckout() {
+  if (cart.length === 0) return;
+
+  alert(
+    "Your shopping bag is ready! Customer sign-in and secure checkout will be connected in the next stage."
+  );
+}
+
 
 // WISHLIST
 
