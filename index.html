@@ -2227,6 +2227,353 @@ body > .screen {
   }
 }
 
+    
+/* =====================================================
+   EXPRESSION PHONE — EDITORIAL EXPLORE COLLECTION
+===================================================== */
+
+.explore-intro {
+  margin-bottom: 28px;
+}
+
+.explore-intro .hero-title {
+  max-width: 680px;
+}
+
+.explore-search {
+  min-height: 59px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 17px;
+  margin: 28px 0 30px;
+
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 16px;
+
+  background:
+    linear-gradient(120deg,rgba(255,255,255,.055),rgba(255,255,255,.012)),
+    #101013;
+
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+
+  transition: border-color .25s, box-shadow .25s;
+}
+
+.explore-search:focus-within {
+  border-color: rgba(227,41,48,.55);
+  box-shadow: 0 0 0 4px rgba(227,41,48,.075);
+}
+
+.explore-search-icon {
+  color: #ff6269;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.explore-search input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+
+  border: 0;
+  outline: 0;
+
+  color: #f5f5f6;
+  background: transparent;
+
+  font-size: 12px;
+}
+
+.explore-search input::placeholder {
+  color: #777781;
+}
+
+.explore-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+  filter: grayscale(1) brightness(2);
+}
+
+.search-shortcut {
+  color: #777781;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.explore-filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+
+  color: #888891;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.catalogue-filters {
+  margin-top: 0;
+  padding: 10px 0 15px;
+  gap: 9px;
+}
+
+.filter-button {
+  padding: 11px 17px;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: .1px;
+}
+
+.catalogue-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+
+  padding: 20px 0 15px;
+  margin-top: 9px;
+
+  border-top: 1px solid rgba(255,255,255,.09);
+}
+
+.catalogue-result-label {
+  color: #ff777b;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.catalogue-result p {
+  margin-top: 5px;
+  color: #92939d;
+  font-size: 11px;
+}
+
+.catalogue-result strong {
+  color: #fff;
+  font-size: 14px;
+  font-family: "Manrope",sans-serif;
+}
+
+.catalogue-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #92939d;
+  font-size: 10px;
+}
+
+.catalogue-sort select {
+  max-width: 145px;
+  padding: 10px 25px 10px 11px;
+
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 11px;
+
+  color: #f5f5f6;
+  background: #151518;
+
+  font-size: 10px;
+  outline: none;
+}
+
+.catalogue-sort select:focus {
+  border-color: rgba(227,41,48,.55);
+}
+
+.catalogue-sort option {
+  color: white;
+  background: #151518;
+}
+
+/* EDITORIAL PRODUCT CARDS */
+
+.editorial-product-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 23px 15px;
+  margin-top: 5px;
+}
+
+.editorial-product-grid .product-card {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+
+.editorial-product-grid .product-card:hover {
+  transform: translateY(-3px);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.editorial-product-grid .product-image {
+  aspect-ratio: 1 / 1.13;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 50% 42%,#29292f,#141417 72%);
+}
+
+.editorial-product-grid .product-image img {
+  object-fit: cover;
+  transition: transform .65s cubic-bezier(.16,1,.3,1);
+}
+
+.editorial-product-grid .product-card:hover .product-image img {
+  transform: scale(1.055);
+}
+
+.editorial-product-grid .product-tag {
+  top: 9px;
+  left: 9px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 7px;
+  letter-spacing: .7px;
+}
+
+.editorial-product-grid .wishlist-button {
+  top: 8px;
+  right: 8px;
+  width: 33px;
+  height: 33px;
+}
+
+.editorial-product-grid .product-info {
+  padding: 13px 1px 0;
+}
+
+.editorial-product-grid .product-category {
+  color: #ff777b;
+  font-size: 8px;
+  letter-spacing: 1.25px;
+}
+
+.editorial-product-grid .product-name {
+  min-height: 38px;
+  margin-top: 7px;
+
+  color: #f5f5f6;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -.15px;
+}
+
+.editorial-product-grid .product-price {
+  margin-top: 7px;
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: -.3px;
+}
+
+.editorial-product-grid .product-actions {
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.editorial-product-grid .add-cart-button {
+  min-height: 39px;
+  border-radius: 10px;
+  font-size: 8px;
+  letter-spacing: .7px;
+}
+
+.editorial-product-grid .view-product-button {
+  width: 38px;
+  min-height: 39px;
+  border-radius: 10px;
+}
+
+.explore-bottom-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 42px 0 10px;
+}
+
+.explore-bottom-note p {
+  color: #777781;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.explore-note-line {
+  width: 32px;
+  height: 1px;
+  background: rgba(227,41,48,.55);
+}
+
+/* TABLET AND DESKTOP */
+
+@media (min-width: 650px) {
+  .editorial-product-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 30px 21px;
+  }
+
+  .editorial-product-grid .product-image {
+    aspect-ratio: 1 / 1.08;
+    border-radius: 19px;
+  }
+
+  .editorial-product-grid .product-name {
+    font-size: 13px;
+  }
+
+  .editorial-product-grid .product-price {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1050px) {
+  .editorial-product-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 35px 24px;
+  }
+
+  .explore-search {
+    max-width: 680px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 390px) {
+  .editorial-product-grid {
+    gap: 20px 11px;
+  }
+
+  .editorial-product-grid .product-info {
+    padding-top: 11px;
+  }
+
+  .editorial-product-grid .product-name {
+    font-size: 11px;
+  }
+
+  .editorial-product-grid .product-price {
+    font-size: 13px;
+  }
+
+  .catalogue-sort {
+    gap: 5px;
+  }
+
+  .catalogue-sort select {
+    max-width: 125px;
+    font-size: 9px;
+  }
+}
+
+
 
   </style>
 </head>
