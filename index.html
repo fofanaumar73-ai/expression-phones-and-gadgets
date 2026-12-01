@@ -4054,7 +4054,7 @@ function saveCart() {
 }
 
 // Add product
-function addToCart(productId) {
+function addToCart(productId, button) {
   const product = products.find(item => item.id === productId);
 
   if (!product) return;
@@ -4074,7 +4074,7 @@ function addToCart(productId) {
   renderCart();
 
   // Small confirmation without interrupting shopping
-  const button = event?.currentTarget;
+  
 
   if (button) {
     const originalText = button.textContent;
@@ -4349,6 +4349,7 @@ function contactWhatsApp(service) {
 // INITIALISE PRODUCTS
 
 renderProducts();
+renderCart();
 
 // SPLASH SCREEN
 
