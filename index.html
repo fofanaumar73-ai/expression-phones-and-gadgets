@@ -3104,8 +3104,208 @@ body > .screen {
     font-size: 12px;
   }
 }
+    /* ================= WISHLIST PAGE ================= */
 
+.wishlist-page {
+  width: 100%;
+  min-width: 0;
+}
 
+.wishlist-heading {
+  margin-bottom: 38px;
+}
+
+.wishlist-title {
+  color: var(--white);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+}
+
+.wishlist-title span {
+  color: var(--silver);
+}
+
+.wishlist-subtitle {
+  max-width: 450px;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.wishlist-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 20px;
+  padding-bottom: 17px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.wishlist-toolbar h2 {
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.wishlist-toolbar > div > span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.wishlist-clear-button {
+  padding: 10px 13px;
+  border: 1px solid var(--border-red);
+  border-radius: 10px;
+
+  color: #ff777d;
+  background: var(--red-soft);
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  transition: .25s var(--ease);
+}
+
+.wishlist-clear-button:hover {
+  color: white;
+  background: var(--red);
+}
+
+.wishlist-clear-button[hidden] {
+  display: none;
+}
+
+.wishlist-product-grid {
+  margin-top: 0;
+}
+
+/* Empty wishlist */
+
+.wishlist-empty {
+  grid-column: 1 / -1;
+  min-height: 290px;
+  padding: 45px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 23px;
+
+  background:
+    radial-gradient(
+      circle at 50% 20%,
+      rgba(227,41,48,.10),
+      transparent 55%
+    ),
+    linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+
+  text-align: center;
+}
+
+.wishlist-empty-icon {
+  width: 65px;
+  height: 65px;
+  margin-bottom: 20px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--border-red);
+  border-radius: 50%;
+
+  color: var(--red-light);
+  background: var(--red-soft);
+
+  font-size: 29px;
+}
+
+.wishlist-empty h3 {
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.wishlist-empty p {
+  max-width: 320px;
+  margin: 9px 0 21px;
+
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.wishlist-empty .primary-button {
+  min-height: 44px;
+}
+
+/* Wishlist navigation count */
+
+.wishlist-nav-count {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--bg);
+  border-radius: 20px;
+
+  color: white;
+  background: var(--red);
+
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.wishlist-nav-count.visible {
+  display: flex;
+}
+
+@media (max-width: 700px) {
+  .wishlist-heading {
+    margin-bottom: 30px;
+  }
+
+  .wishlist-title {
+    letter-spacing: -1.8px;
+  }
+
+  .wishlist-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .wishlist-product-grid {
+    gap: 9px;
+  }
+
+  .wishlist-clear-button {
+    padding: 9px;
+    font-size: 8px;
+  }
+}
   </style>
 </head>
 
@@ -3604,15 +3804,44 @@ body > .screen {
 
 
 
-      <!-- WISHLIST SCREEN -->
+    <!-- WISHLIST SCREEN -->
 
-      <section class="screen" id="wishlist">
-        <div class="screen-message">
-          <div class="big-icon">♡</div>
-          <h2>Your wishlist</h2>
-          <p>Your favourite products will live here.</p>
-        </div>
-      </section>
+<section class="screen" id="wishlist">
+
+  <div class="wishlist-page">
+
+    <div class="wishlist-heading">
+      <p class="welcome">YOUR PERSONAL COLLECTION</p>
+      <h1 class="wishlist-title">Saved <span>for you.</span></h1>
+      <p class="wishlist-subtitle">
+        The devices and accessories you've got your eye on.
+      </p>
+    </div>
+
+    <div class="wishlist-toolbar">
+      <div>
+        <h2>Your favourites</h2>
+        <span id="wishlistItemCount">0 saved items</span>
+      </div>
+      <button
+        class="wishlist-clear-button"
+        id="clearWishlistButton"
+        type="button"
+        onclick="clearWishlist()"
+        hidden
+      >
+        CLEAR ALL
+      </button>
+    </div>
+
+    <div
+      class="product-grid editorial-product-grid wishlist-product-grid"
+      id="wishlistProducts"
+    ></div>
+
+  </div>
+
+</section>
 
      
 <!-- CART SCREEN -->
@@ -3723,12 +3952,16 @@ body > .screen {
         <span>Explore</span>
       </button>
 
-      <button class="nav-item" type="button"
-        data-screen="wishlist"
-        onclick="navigate('wishlist')">
-        <span class="nav-icon">♡</span>
-        <span>Wishlist</span>
-      </button>
+     <button class="nav-item" type="button"
+  data-screen="wishlist"
+  onclick="navigate('wishlist')">
+
+  <span class="nav-icon">♡</span>
+
+  <span class="wishlist-nav-count" id="wishlistNavCount">0</span>
+
+  <span>Wishlist</span>
+</button>
 
      <button class="nav-item" type="button"
   data-screen="cart"
@@ -3818,8 +4051,23 @@ let activeSearch = "";
 let activeSort = "featured";
 
 let cart = [];
+
 let wishlist = [];
 
+try {
+  const savedWishlist = JSON.parse(
+    localStorage.getItem("expressionPhoneWishlist") || "[]"
+  );
+
+  wishlist = Array.isArray(savedWishlist)
+    ? savedWishlist.filter(id =>
+        products.some(product => product.id === id)
+      )
+    : [];
+
+} catch (error) {
+  wishlist = [];
+}
 // FORMAT NAIRA PRICES
 
 function formatPrice(price) {
@@ -4242,16 +4490,125 @@ function startCheckout() {
 }
 
 
-// WISHLIST
+// ================= WISHLIST =================
+
+function saveWishlist() {
+  try {
+    localStorage.setItem(
+      "expressionPhoneWishlist",
+      JSON.stringify(wishlist)
+    );
+  } catch (error) {
+    console.warn("Wishlist could not be saved:", error);
+  }
+}
+
+
+// ADD OR REMOVE A PRODUCT
 
 function toggleWishlist(productId) {
+  const product = products.find(item => item.id === productId);
+
+  if (!product) return;
+
   if (wishlist.includes(productId)) {
     wishlist = wishlist.filter(id => id !== productId);
   } else {
     wishlist.push(productId);
   }
 
+  saveWishlist();
+
   renderProducts();
+  renderWishlist();
+  updateWishlistCount();
+}
+
+
+// DISPLAY SAVED PRODUCTS
+
+function renderWishlist() {
+  const container = document.getElementById("wishlistProducts");
+  const countElement = document.getElementById("wishlistItemCount");
+  const clearButton = document.getElementById("clearWishlistButton");
+
+  if (!container) return;
+
+  const savedProducts = wishlist
+    .map(id => products.find(product => product.id === id))
+    .filter(Boolean);
+
+  if (countElement) {
+    countElement.textContent =
+      `${savedProducts.length} saved ${savedProducts.length === 1 ? "item" : "items"}`;
+  }
+
+  if (clearButton) {
+    clearButton.hidden = savedProducts.length === 0;
+  }
+
+  if (savedProducts.length === 0) {
+    container.innerHTML = `
+      <div class="wishlist-empty">
+
+        <div class="wishlist-empty-icon">♡</div>
+
+        <h3>Nothing saved just yet.</h3>
+
+        <p>
+          When something catches your eye, tap the heart
+          icon and it will be waiting for you here.
+        </p>
+
+        <button
+          class="primary-button"
+          type="button"
+          onclick="navigate('explore')"
+        >
+          EXPLORE PRODUCTS <span>→</span>
+        </button>
+
+      </div>
+    `;
+
+    return;
+  }
+
+  container.innerHTML = savedProducts
+    .map(createProductCard)
+    .join("");
+}
+
+
+// WISHLIST NAVIGATION COUNT
+
+function updateWishlistCount() {
+  const badge = document.getElementById("wishlistNavCount");
+
+  if (!badge) return;
+
+  badge.textContent = wishlist.length;
+  badge.classList.toggle("visible", wishlist.length > 0);
+}
+
+
+// CLEAR ALL SAVED PRODUCTS
+
+function clearWishlist() {
+  if (wishlist.length === 0) return;
+
+  const confirmed = confirm(
+    "Are you sure you want to remove all saved products?"
+  );
+
+  if (!confirmed) return;
+
+  wishlist = [];
+
+  saveWishlist();
+  renderProducts();
+  renderWishlist();
+  updateWishlistCount();
 }
 
 // PRODUCT DETAILS PLACEHOLDER
