@@ -3206,6 +3206,9 @@ const products = [
 
 
 let activeFilter = "All";
+let activeSearch = "";
+let activeSort = "featured";
+
 let cart = [];
 let wishlist = [];
 
@@ -3268,6 +3271,7 @@ function createProductCard(product) {
 
 // DISPLAY PRODUCTS
 
+
 function renderProducts() {
   const featuredContainer =
     document.getElementById("featuredProducts");
@@ -3278,6 +3282,7 @@ function renderProducts() {
   const allContainer =
     document.getElementById("allProducts");
 
+  // HOME: FEATURED PRODUCTS
   if (featuredContainer) {
     featuredContainer.innerHTML = products
       .slice(0, 4)
@@ -3285,6 +3290,7 @@ function renderProducts() {
       .join("");
   }
 
+  // HOME: JUST LANDED
   if (landedContainer) {
     const landedProducts = products.filter(
       product => product.justLanded === true
@@ -3295,20 +3301,73 @@ function renderProducts() {
       : '<div class="catalogue-empty">New arrivals will appear here soon.</div>';
   }
 
+  // EXPLORE: CATEGORY + SEARCH + SORT
   if (allContainer) {
-    const filteredProducts = activeFilter === "All"
-      ? products
-      : products.filter(
-          product => product.category === activeFilter
-        );
+    let filteredProducts = [...products];
 
+    // Category
+    if (activeFilter !== "All") {
+      filteredProducts = filteredProducts.filter(
+        product => product.category === activeFilter
+      );
+    }
+
+    // Search
+    if (activeSearch) {
+      const searchTerm = activeSearch.toLowerCase();
+
+      filteredProducts = filteredProducts.filter(product =>
+        product.name.toLowerCase().includes(searchTerm) ||
+        product.category.toLowerCase().includes(searchTerm)
+      );
+    }
+
+    // Sorting
+    if (activeSort === "newest") {
+      filteredProducts.sort(
+        (a, b) => Number(b.justLanded) - Number(a.justLanded)
+      );
+    }
+
+    if (activeSort === "price-low") {
+      filteredProducts.sort((a, b) => a.price - b.price);
+    }
+
+    if (activeSort === "price-high") {
+      filteredProducts.sort((a, b) => b.price - a.price);
+    }
+
+    if (activeSort === "name") {
+      filteredProducts.sort((a, b) =>
+        a.name.localeCompare(b.name)
+      );
+    }
+
+    // Product count
+    const countElement = document.getElementById("productCount");
+
+    if (countElement) {
+      countElement.textContent = filteredProducts.length;
+    }
+
+    // Render
     allContainer.innerHTML = filteredProducts.length
       ? filteredProducts.map(createProductCard).join("")
-      : '<div class="catalogue-empty">No products found in this category.</div>';
+      : `
+        <div class="catalogue-empty">
+          <div style="font-size:25px;margin-bottom:10px;">⌕</div>
+          <strong>No matching products found.</strong>
+          <p style="margin-top:7px;">
+            Try another search or choose a different category.
+          </p>
+        </div>
+      `;
   }
 }
 
+
 // CATEGORY FILTERING
+
 
 function filterProducts(category) {
   activeFilter = category;
@@ -3332,6 +3391,20 @@ document.getElementById("catalogueFilters")?.addEventListener("click", event => 
 
   filterProducts(button.dataset.filter);
 });
+
+    
+// EXPLORE SEARCH
+document.getElementById("productSearch")?.addEventListener("input", event => {
+  activeSearch = event.target.value.trim();
+  renderProducts();
+});
+
+// EXPLORE SORTING
+document.getElementById("productSort")?.addEventListener("change", event => {
+  activeSort = event.target.value;
+  renderProducts();
+});
+
 
 // CATEGORY CARDS ON HOME
 
