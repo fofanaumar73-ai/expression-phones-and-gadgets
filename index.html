@@ -2625,99 +2625,165 @@ body > .screen {
 }
 
 
-/* EXPLORE — CLEAN TWO-COLUMN HERO */
+/* =========================================
+   EXPRESSION PHONE — FULL BLEED EXPLORE HERO
+========================================= */
 
-@media (min-width: 900px) {
+#explore {
+  position: relative;
+  isolation: isolate;
+  display: block !important;
 
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+
+  padding: 85px clamp(24px, 9vw, 130px) 55px !important;
+  box-sizing: border-box;
+
+  min-height: 760px;
+  overflow: hidden;
+
+  background: #09090b;
+}
+
+/* FULL-WIDTH SHOP IMAGE */
+
+#explore .explore-hero-visual {
+  position: absolute !important;
+  inset: 0 !important;
+
+  z-index: -2;
+
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+
+  overflow: hidden;
+  background: #09090b;
+  box-shadow: none !important;
+}
+
+#explore .explore-hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 48%;
+
+  border: 0;
+  border-radius: 0;
+
+  transform: scale(1.015);
+}
+
+/* DARK EDITORIAL OVERLAY */
+
+#explore::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5,5,8,.96) 0%,
+      rgba(8,5,8,.86) 34%,
+      rgba(8,5,8,.58) 66%,
+      rgba(5,5,8,.38) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #09090b 0%,
+      rgba(9,9,11,.12) 32%,
+      rgba(9,9,11,.12) 75%,
+      rgba(9,9,11,.50) 100%
+    );
+}
+
+/* KEEP ALL CONTENT ABOVE IMAGE */
+
+#explore > :not(.explore-hero-visual) {
+  position: relative;
+  z-index: 1;
+}
+
+#explore .explore-intro {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+#explore .hero-title {
+  max-width: 700px;
+}
+
+#explore .explore-search {
+  width: min(100%, 680px);
+  margin: 30px 0;
+}
+
+#explore .explore-filter-heading {
+  max-width: 850px;
+}
+
+#explore .catalogue-filters {
+  max-width: 850px;
+}
+
+/* COLLECTION STARTS BELOW HERO */
+
+#explore .catalogue-toolbar {
+  margin-top: 100px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,.15);
+}
+
+#explore #allProducts {
+  width: 100%;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
   #explore {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr);
-    column-gap: 42px;
-    align-items: start;
-  }
-
-  #explore .explore-intro {
-    grid-column: 1;
-    grid-row: 1;
-    width: 100%;
-    max-width: none;
-    min-height: 0;
-    margin-bottom: 24px;
-  }
-
-  #explore .explore-hero-visual {
-    position: relative;
-    grid-column: 2;
-    grid-row: 1 / 5;
-
-    width: 100%;
-    height: 470px;
-    margin: 0;
-
-    border-radius: 22px;
-    overflow: hidden;
+    min-height: 790px;
+    padding: 65px 19px 40px !important;
   }
 
   #explore .explore-hero-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+    object-position: 55% center;
   }
 
-  #explore .explore-search {
-    grid-column: 1;
-    grid-row: 2;
-    width: 100%;
-    max-width: none;
-    margin: 0 0 27px;
+  #explore::before {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(5,5,8,.90),
+        rgba(5,5,8,.63)
+      ),
+      linear-gradient(
+        0deg,
+        #09090b 0%,
+        transparent 75%
+      );
   }
 
-  #explore .explore-filter-heading {
-    grid-column: 1 / -1;
-    grid-row: 3;
-  }
-
-  #explore .catalogue-filters {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    width: 100%;
-    max-width: none;
+  #explore .hero-title {
+    font-size: clamp(37px, 10vw, 53px);
   }
 
   #explore .catalogue-toolbar {
-    grid-column: 1 / -1;
-    grid-row: 5;
-    width: 100%;
-  }
-
-  #explore #allProducts {
-    grid-column: 1 / -1;
-    grid-row: 6;
-    width: 100%;
-  }
-
-  #explore .explore-bottom-note {
-    grid-column: 1 / -1;
+    margin-top: 100px;
   }
 }
 
-/* MOBILE IMAGE */
-
-@media (max-width: 899px) {
-
-  #explore {
-    display: block;
-  }
-
-  #explore .explore-hero-visual {
-    position: relative;
-    width: 100%;
-    height: 390px;
-    margin: 25px 0 30px;
-  }
-}
 
 
   </style>
