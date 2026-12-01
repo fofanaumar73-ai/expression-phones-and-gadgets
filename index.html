@@ -2179,79 +2179,54 @@ body > .screen {
 }
 
     
-/* =========================================
-   EXPRESSION PHONE — HEADER LOGO ENHANCEMENT
-========================================= */
+
+/* EXPRESSION PHONE — FULL CIRCULAR HEADER LOGO */
 
 .header-logo-frame {
-  width: 175px;
-  height: 62px;
-  padding: 2px;
-  overflow: hidden;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px;
+  padding: 0 !important;
 
-  display: flex;
+  display: flex !important;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(227,41,48,.38);
-  border-radius: 15px;
+  overflow: hidden;
+  flex-shrink: 0;
 
-  background:
-    linear-gradient(
-      135deg,
-      rgba(227,41,48,.10),
-      rgba(255,255,255,.035)
-    );
+  border-radius: 50% !important;
+  border: 1px solid rgba(227,41,48,.55) !important;
+
+  background: #080809 !important;
 
   box-shadow:
-    0 0 15px rgba(227,41,48,.10),
-    inset 0 1px 0 rgba(255,255,255,.12);
-
-  transition:
-    border-color .3s ease,
-    box-shadow .3s ease;
+    0 0 0 4px rgba(227,41,48,.055),
+    0 0 18px rgba(227,41,48,.22),
+    inset 0 0 12px rgba(227,41,48,.10);
 }
 
 .header-logo {
   display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
 
-  object-fit: contain;
+  object-fit: cover !important;
   object-position: center;
 
-  border-radius: 12px;
-
-  filter: drop-shadow(0 0 5px rgba(227,41,48,.16));
-
-  transition: transform .35s ease;
+  border-radius: 50% !important;
 }
 
-.brand:hover .header-logo {
-  transform: scale(1.04);
-}
-
-.brand:hover .header-logo-frame {
-  border-color: rgba(227,41,48,.7);
-  box-shadow:
-    0 0 20px rgba(227,41,48,.17),
-    inset 0 1px 0 rgba(255,255,255,.15);
-}
-
-/* Mobile header */
+/* Keep the circular logo consistent on mobile */
 @media (max-width: 650px) {
   .header-logo-frame {
-    width: 145px;
-    height: 53px;
-    padding: 2px;
-    border-radius: 13px;
-  }
-
-  .header-logo {
-    border-radius: 10px;
+    width: 53px !important;
+    height: 53px !important;
+    min-width: 53px;
   }
 }
+
 
   </style>
 </head>
