@@ -2572,8 +2572,89 @@ body > .screen {
     font-size: 9px;
   }
 }
+    
+/* EXPLORE PORTRAIT PRODUCT SHOWCASE */
 
+.explore-hero-visual {
+  position: relative;
+  width: min(100%, 390px);
+  height: 440px;
+  margin: 25px auto 30px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 25px;
 
+  background:
+    radial-gradient(circle at 50% 45%,rgba(227,41,48,.22),transparent 60%),
+    #111114;
+
+  box-shadow: 0 20px 55px rgba(0,0,0,.35);
+}
+
+.explore-hero-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.explore-image-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 45px 20px 20px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0,0,0,.88)
+  );
+}
+
+.explore-image-caption span {
+  color: #ff686f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.explore-image-caption p {
+  margin-top: 7px;
+  color: white;
+  font: 700 19px "Manrope",sans-serif;
+}
+
+@media (min-width: 900px) {
+  #explore {
+    position: relative;
+  }
+
+  .explore-hero-visual {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 36%;
+    height: 455px;
+    margin: 0;
+  }
+
+  .explore-intro,
+  .explore-search,
+  .explore-filter-heading,
+  #explore .catalogue-filters {
+    max-width: 67%;
+  }
+
+  .explore-intro {
+    min-height: 230px;
+  }
+}
+
+@media (max-width: 899px) {
+  .explore-hero-visual {
+    height: 390px;
+  }
+}
 
   </style>
 </head>
@@ -2994,6 +3075,20 @@ body > .screen {
 
   <div class="explore-intro">
     <p class="welcome">THE EXPRESSION COLLECTION</p>
+
+    
+<div class="explore-hero-visual">
+  <img
+    src="assets/explore-hero.jpg"
+    alt="Premium smartphones showcased in a dramatic red-lit studio"
+    class="explore-hero-image"
+  >
+  <div class="explore-image-caption">
+    <span>EXPRESSION PHONE</span>
+    <p>Technology. Elevated.</p>
+  </div>
+</div>
+
 
     <h1 class="hero-title">
       Find your <span>next upgrade.</span>
