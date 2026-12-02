@@ -1,1 +1,202 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Admin Login | Expression Phones</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #090909;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 36px;
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 22px;
+      box-shadow: 0 20px 70px #0008;
+    }
+
+    .brand {
+      color: #E32930;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-size: 27px;
+      margin-bottom: 9px;
+    }
+
+    .subtitle {
+      color: #999;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 18px 0 9px;
+      color: #ddd;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      background: #202020;
+      color: white;
+      border: 1px solid #383838;
+      border-radius: 11px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #E32930;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      background: #E32930;
+      color: white;
+      border: none;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #message {
+      margin-top: 17px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #ff7777;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: #666;
+      font-size: 11px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="login-card">
+    <div class="brand">EXPRESSION PHONES & GADGETS</div>
+
+    <h1>Admin Portal</h1>
+    <p class="subtitle">
+      Sign in with your authorised administrator account.
+    </p>
+
+    <form id="loginForm">
+      <label for="email">Admin Email</label>
+      <input id="email" type="email" required
+        placeholder="Enter your admin email">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required
+        placeholder="Enter your password">
+
+      <button id="loginButton" type="submit">
+        Sign In to Dashboard
+      </button>
+
+      <p id="message" role="status"></p>
+    </form>
+
+    <div class="footer">
+      SECURE ADMIN ACCESS · EXPRESSION PHONES
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL =
+      "https://hcvsacwoccqwlqpygbjm.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_nE_i5mAeP6jQ3EWJCam9nw_mwusOBWG";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Verifying...";
+      message.textContent = "";
+
+      try {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) throw error;
+
+        const { data: profile, error: profileError } =
+          await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", data.user.id)
+            .single();
+
+        if (profileError || profile?.role !== "admin") {
+          await supabaseClient.auth.signOut();
+          throw new Error("Access denied. Administrator privileges required.");
+        }
+
+        window.location.href = "dashboard.html";
+
+      } catch (error) {
+        message.textContent = error.message;
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign In to Dashboard";
+      }
+    });
+  </script>
+</body>
+</html>
+
