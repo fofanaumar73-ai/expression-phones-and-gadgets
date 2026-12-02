@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Admin Dashboard | Expression Phones</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #090909;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #111;
+      border-right: 1px solid #262626;
+      padding: 28px 18px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      color: #E32930;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      line-height: 1.6;
+      margin-bottom: 42px;
+    }
+
+    .nav-label {
+      color: #666;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      margin: 25px 12px 12px;
+    }
+
+    .nav-item {
+      display: block;
+      width: 100%;
+      padding: 13px 12px;
+      margin: 5px 0;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #aaa;
+      text-align: left;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+      background: #2a1516;
+      color: #fff;
+    }
+
+    .nav-item.active {
+      border-left: 3px solid #E32930;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 76px;
+      padding: 0 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #252525;
+      background: #101010;
+    }
+
+    .topbar h2 {
+      font-size: 17px;
+    }
+
+    .admin-label {
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .content {
+      padding: 35px;
+    }
+
+    .welcome {
+      margin-bottom: 30px;
+    }
+
+    .welcome h1 {
+      font-size: 27px;
+      margin-bottom: 9px;
+    }
+
+    .welcome p {
+      color: #888;
+      font-size: 13px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stat-card {
+      padding: 23px;
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 15px;
+    }
+
+    .stat-card p {
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card h3 {
+      font-size: 25px;
+    }
+
+    .stat-card small {
+      display: block;
+      color: #777;
+      margin-top: 10px;
+      font-size: 11px;
+    }
+
+    .section {
+      margin-top: 30px;
+      padding: 25px;
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 15px;
+    }
+
+    .section h2 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .section p {
+      color: #888;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .logout {
+      margin-top: 35px;
+      width: 100%;
+      padding: 12px;
+      background: #241314;
+      color: #ff7777;
+      border: 1px solid #4b2425;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .loading {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      color: #aaa;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+      }
+
+      .brand {
+        font-size: 9px;
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .nav-item {
+        padding: 12px 5px;
+        text-align: center;
+        font-size: 10px;
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .topbar {
+        padding: 0 15px;
+      }
+
+      .content {
+        padding: 22px 14px;
+      }
+
+      .welcome h1 {
+        font-size: 22px;
+      }
+
+      .stats {
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 16px;
+      }
+
+      .stat-card h3 {
+        font-size: 20px;
+      }
+
+      .section {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loading" class="loading">Verifying administrator access...</div>
+
+  <div class="layout" id="dashboard" hidden>
+    <aside class="sidebar">
+      <div class="brand">EXPRESSION<br>PHONES & GADGETS</div>
+
+      <div class="nav-label">MAIN MENU</div>
+      <button class="nav-item active">Overview</button>
+      <button class="nav-item">Products</button>
+      <button class="nav-item">Categories</button>
+      <button class="nav-item">Orders</button>
+      <button class="nav-item">Customers</button>
+
+      <div class="nav-label">STORE MANAGEMENT</div>
+      <button class="nav-item">Banners</button>
+      <button class="nav-item">Settings</button>
+
+      <button class="logout" id="logoutButton">Sign Out</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2>Dashboard Overview</h2>
+        <span class="admin-label">Administrator</span>
+      </header>
+
+      <div class="content">
+        <div class="welcome">
+          <h1>Welcome back, Admin</h1>
+          <p>Here's what's happening with your store.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <p>Total Products</p>
+            <h3>—</h3>
+            <small>Inventory overview</small>
+          </div>
+
+          <div class="stat-card">
+            <p>Total Orders</p>
+            <h3>—</h3>
+            <small>Order overview</small>
+          </div>
+
+          <div class="stat-card">
+            <p>Customers</p>
+            <h3>—</h3>
+            <small>Registered customers</small>
+          </div>
+
+          <div class="stat-card">
+            <p>Pending Orders</p>
+            <h3>—</h3>
+            <small>Awaiting attention</small>
+          </div>
+        </div>
+
+        <section class="section">
+          <h2>Your store management centre</h2>
+          <p>
+            Your administrator access has been verified.
+            Product management, inventory, orders, customers
+            and website controls will be connected in the next stages.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL =
+      "https://hcvsacwoccqwlqpygbjm.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_nE_i5mAeP6jQ3EWJCam9nw_mwusOBWG";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    async function protectDashboard() {
+      const loading = document.getElementById("loading");
+      const dashboard = document.getElementById("dashboard");
+
+      try {
+        const { data: { user }, error: authError } =
+          await supabaseClient.auth.getUser();
+
+        if (authError || !user) {
+          window.location.replace("index.html");
+          return;
+        }
+
+        const { data: profile, error: profileError } =
+          await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", user.id)
+            .single();
+
+        if (profileError || profile?.role !== "admin") {
+          await supabaseClient.auth.signOut();
+          window.location.replace("index.html");
+          return;
+        }
+
+        loading.style.display = "none";
+        dashboard.hidden = false;
+
+      } catch (error) {
+        console.error("Dashboard security check failed:", error);
+        loading.textContent = "Unable to verify access. Please try again.";
+      }
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      const { error } = await supabaseClient.auth.signOut();
+
+      if (error) {
+        alert("Unable to sign out. Please try again.");
+        return;
+      }
+
+      window.location.replace("index.html");
+    });
+
+    protectDashboard();
+  </script>
+</body>
+</html>
