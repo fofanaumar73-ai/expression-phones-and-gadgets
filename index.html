@@ -3996,6 +3996,26 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
+
+    // TEST SUPABASE CONNECTION
+
+async function testSupabaseConnection() {
+  const { data, error } = await supabaseClient
+    .from("categories")
+    .select("id")
+    .limit(1);
+
+  if (error) {
+    console.error("Supabase connection error:", error.message);
+    return;
+  }
+
+  console.log("Expression Phone connected to Supabase successfully!");
+  console.log("Categories retrieved:", data);
+}
+
+testSupabaseConnection();
+    
   {
     id: 1,
     name: "iPhone 17 Pro Max",
