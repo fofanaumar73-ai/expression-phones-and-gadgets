@@ -1064,6 +1064,235 @@
   }
 }
 
+    
+/* ===== ADD PRODUCT FORM ===== */
+
+.add-product-panel {
+  margin-bottom: 28px;
+  border-color: #3a292a;
+}
+
+.form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.form-heading h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.form-heading p {
+  color: #888;
+  font-size: 12px;
+}
+
+.form-close-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #393939;
+  border-radius: 10px;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+
+.form-section-title {
+  font-size: 14px;
+  margin: 27px 0 17px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #303030;
+}
+
+.product-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #bbb;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  background: #202020;
+  color: #fff;
+  border: 1px solid #383838;
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+}
+
+.form-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #e32930;
+}
+
+.full-field {
+  margin-top: 18px;
+}
+
+.product-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.product-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #bbb;
+  font-size: 12px;
+}
+
+.product-options input {
+  accent-color: #e32930;
+  width: 16px;
+  height: 16px;
+}
+
+.image-upload-area {
+  min-height: 160px;
+  border: 1px dashed #555;
+  border-radius: 13px;
+  background: #191919;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  text-align: center;
+  padding: 20px;
+}
+
+.image-upload-area:hover {
+  border-color: #e32930;
+  background: #201617;
+}
+
+.upload-icon {
+  color: #ff656b;
+  font-size: 30px;
+}
+
+.image-upload-area strong {
+  font-size: 13px;
+}
+
+.image-upload-area span:not(.upload-icon),
+.image-upload-area small {
+  color: #888;
+  font-size: 11px;
+}
+
+.product-image-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.preview-image {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid #383838;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #222;
+}
+
+.preview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-image button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 50%;
+  background: #a91e25;
+  color: white;
+  cursor: pointer;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.form-actions button {
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form-cancel-btn {
+  background: #222;
+  border: 1px solid #444;
+  color: #ddd;
+}
+
+.form-save-btn {
+  background: #e32930;
+  border: 1px solid #e32930;
+  color: white;
+}
+
+.form-message {
+  margin-top: 15px;
+  font-size: 12px;
+}
+
+@media(max-width: 600px) {
+  .product-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-options {
+    flex-direction: column;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}
+
+
 
   </style>
 </head>
@@ -1246,6 +1475,168 @@
       <span>＋</span> Add New Product
     </button>
   </div>
+
+  
+<!-- ADD PRODUCT FORM -->
+<section class="panel add-product-panel" id="addProductPanel" hidden>
+
+  <div class="form-heading">
+    <div>
+      <span class="eyebrow">NEW INVENTORY ITEM</span>
+      <h2>Add a Product</h2>
+      <p>Enter the product details and upload its photos.</p>
+    </div>
+
+    <button type="button" class="form-close-btn" id="closeAddProduct">
+      ✕
+    </button>
+  </div>
+
+  <form id="addProductForm">
+
+    <h3 class="form-section-title">Basic Information</h3>
+
+    <div class="product-form-grid">
+
+      <label class="form-field">
+        Product Name *
+        <input type="text" id="newProductName"
+          placeholder="e.g. iPhone 15 Pro Max" required>
+      </label>
+
+      <label class="form-field">
+        Category *
+        <select id="newProductCategory" required>
+          <option value="">Select category</option>
+        </select>
+      </label>
+
+      <label class="form-field">
+        Brand
+        <input type="text" id="newProductBrand"
+          placeholder="e.g. Apple">
+      </label>
+
+      <label class="form-field">
+        Model
+        <input type="text" id="newProductModel"
+          placeholder="e.g. 15 Pro Max">
+      </label>
+
+      <label class="form-field">
+        SKU
+        <input type="text" id="newProductSKU"
+          placeholder="e.g. APP-IP15PM-256">
+      </label>
+
+      <label class="form-field">
+        Condition *
+        <select id="newProductCondition" required>
+          <option value="">Select condition</option>
+          <option value="new">Brand New</option>
+          <option value="used">Used</option>
+          <option value="refurbished">Refurbished</option>
+        </select>
+      </label>
+
+    </div>
+
+    <label class="form-field full-field">
+      Product Description
+      <textarea id="newProductDescription" rows="4"
+        placeholder="Describe the product, specifications and features..."></textarea>
+    </label>
+
+    <h3 class="form-section-title">Pricing & Inventory</h3>
+
+    <div class="product-form-grid">
+
+      <label class="form-field">
+        Selling Price (₦) *
+        <input type="number" id="newProductPrice"
+          min="0" step="0.01" placeholder="e.g. 1250000" required>
+      </label>
+
+      <label class="form-field">
+        Previous Price (₦)
+        <input type="number" id="newProductComparePrice"
+          min="0" step="0.01" placeholder="Optional">
+      </label>
+
+      <label class="form-field">
+        Stock Quantity *
+        <input type="number" id="newProductStock"
+          min="0" step="1" value="1" required>
+      </label>
+
+      <label class="form-field">
+        Product Tag
+        <select id="newProductTag">
+          <option value="">No tag</option>
+          <option value="new">New Arrival</option>
+          <option value="sale">On Sale</option>
+          <option value="popular">Popular</option>
+          <option value="limited">Limited Stock</option>
+        </select>
+      </label>
+
+      <label class="form-field">
+        Listing Status *
+        <select id="newProductStatus" required>
+          <option value="active">Active</option>
+          <option value="draft">Draft</option>
+          <option value="archived">Archived</option>
+        </select>
+      </label>
+
+    </div>
+
+    <div class="product-options">
+      <label>
+        <input type="checkbox" id="newProductFeatured">
+        Feature this product on the homepage
+      </label>
+
+      <label>
+        <input type="checkbox" id="newProductJustLanded">
+        Mark as just landed
+      </label>
+    </div>
+
+    <h3 class="form-section-title">Product Photos</h3>
+
+    <label class="image-upload-area" for="newProductImages">
+      <span class="upload-icon">＋</span>
+      <strong>Upload Product Images</strong>
+      <span>Select multiple photos from your device</span>
+      <small>JPEG, PNG, WebP or AVIF · Maximum 5MB per image</small>
+    </label>
+
+    <input
+      type="file"
+      id="newProductImages"
+      accept="image/jpeg,image/png,image/webp,image/avif"
+      multiple
+      hidden
+    >
+
+    <div id="productImagePreview" class="product-image-preview"></div>
+
+    <div class="form-actions">
+      <button type="button" class="form-cancel-btn" id="cancelAddProduct">
+        Cancel
+      </button>
+
+      <button type="submit" class="form-save-btn" id="saveProductButton">
+        Save Product
+      </button>
+    </div>
+
+    <p id="addProductMessage" class="form-message" aria-live="polite"></p>
+
+  </form>
+</section>
+
 
   <!-- INVENTORY SUMMARY -->
   <div class="product-stats">
