@@ -833,6 +833,238 @@
   margin: 0;
 }
 
+    
+/* =====================================
+   MOBILE RESPONSIVE ADMIN DASHBOARD
+===================================== */
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: #1b1b1b;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #fff;
+  border-radius: 5px;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 760px) {
+
+  .layout {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1001;
+    width: 280px;
+    max-width: 85vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 28px 18px;
+    transform: translateX(-105%);
+    transition: transform .3s ease;
+    box-shadow: 15px 0 40px rgba(0,0,0,.4);
+  }
+
+  .layout.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,.65);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+  }
+
+  .layout.sidebar-open .sidebar-backdrop {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .main {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    height: 68px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .topbar h2 {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+  }
+
+  .admin-label {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px 16px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-width: 0;
+    padding: 17px;
+  }
+
+  .stat-card h3 {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+
+  .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    min-width: 0;
+    padding: 17px;
+  }
+
+  .welcome {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .overview-date {
+    max-width: 100%;
+  }
+
+  .product-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inventory-panel {
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .inventory-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .refresh-btn {
+    width: 100%;
+  }
+
+  .inventory-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inventory-filters input {
+    grid-column: auto;
+  }
+
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .orders-table,
+  .products-table {
+    min-width: 600px;
+  }
+
+  .products-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .add-product-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .content {
+    padding: 20px 12px;
+  }
+
+  .stats {
+    gap: 9px;
+  }
+
+  .stat-card {
+    padding: 13px;
+  }
+
+  .stat-card p {
+    font-size: 10px;
+  }
+
+  .stat-card h3 {
+    font-size: 19px;
+  }
+
+  .product-stat {
+    padding: 13px;
+  }
+
+  .product-stat strong {
+    font-size: 19px;
+  }
+
+  .topbar {
+    padding: 0 11px;
+    gap: 9px;
+  }
+}
+
+
   </style>
 </head>
 
@@ -856,6 +1088,8 @@
 
       <button class="logout" id="logoutButton">Sign Out</button>
     </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
     <main class="main">
      <header class="topbar">
@@ -1540,6 +1774,44 @@ document.getElementById("productStatusFilter")
 // Refresh inventory
 document.getElementById("refreshProducts")
   .addEventListener("click", loadProducts);
+
+
+    
+// ===== MOBILE SIDEBAR =====
+
+const dashboardLayout = document.getElementById("dashboard");
+const menuToggle = document.getElementById("menuToggle");
+const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+function closeSidebar() {
+  dashboardLayout.classList.remove("sidebar-open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open navigation menu");
+}
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = dashboardLayout.classList.toggle("sidebar-open");
+
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation menu" : "Open navigation menu"
+  );
+});
+
+sidebarBackdrop.addEventListener("click", closeSidebar);
+
+// Close menu after selecting a dashboard section
+document.querySelectorAll(".nav-item[data-view]").forEach(button => {
+  button.addEventListener("click", closeSidebar);
+});
+
+// Close menu when returning to desktop width
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 760) {
+    closeSidebar();
+  }
+});
 
     
 // ===== ADMIN PAGE NAVIGATION =====
