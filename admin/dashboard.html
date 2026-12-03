@@ -2003,9 +2003,10 @@ async function loadProducts() {
       .order("created_at", { ascending: false }),
 
     supabaseClient
-      .from("categories")
-      .select("id, name")
-      .order("name", { ascending: true })
+    .from("categories")
+    .select("id, name, sort_order")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
   ]);
 
   if (productsResponse.error) {
