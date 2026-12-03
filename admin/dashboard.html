@@ -1517,6 +1517,35 @@ document.getElementById("productStatusFilter")
 document.getElementById("refreshProducts")
   .addEventListener("click", loadProducts);
 
+    
+// ===== ADMIN PAGE NAVIGATION =====
+
+document.querySelectorAll(".nav-item[data-view]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const targetId = button.dataset.view;
+    const targetView = document.getElementById(targetId);
+
+    if (!targetView) return;
+
+    document.querySelectorAll(".page-view").forEach(view => {
+      view.hidden = true;
+    });
+
+    targetView.hidden = false;
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    if (targetId === "productsView") {
+      await loadProducts();
+    }
+  });
+});
+
+
 
     async function protectDashboard() {
       const loading = document.getElementById("loading");
