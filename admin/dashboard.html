@@ -2186,6 +2186,34 @@ document.getElementById("productStatusFilter")
 document.getElementById("refreshProducts")
   .addEventListener("click", loadProducts);
 
+    
+// ===== ADD PRODUCT FORM CONTROLS =====
+
+const addProductPanel = document.getElementById("addProductPanel");
+const openAddProduct = document.getElementById("openAddProduct");
+const closeAddProduct = document.getElementById("closeAddProduct");
+const cancelAddProduct = document.getElementById("cancelAddProduct");
+
+function showAddProductForm() {
+  addProductPanel.hidden = false;
+
+  addProductPanel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function hideAddProductForm() {
+  addProductPanel.hidden = true;
+}
+
+openAddProduct.addEventListener("click", showAddProductForm);
+
+closeAddProduct.addEventListener("click", hideAddProductForm);
+
+cancelAddProduct.addEventListener("click", hideAddProductForm);
+
+
 
     
 // ===== MOBILE SIDEBAR =====
