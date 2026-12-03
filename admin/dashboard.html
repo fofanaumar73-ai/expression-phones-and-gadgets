@@ -810,6 +810,29 @@
   }
 }
 
+    .layout {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  flex: 0 0 250px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  width: calc(100% - 250px);
+}
+
+.page-view {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
   </style>
 </head>
 
@@ -961,17 +984,6 @@
   </section>
 
 </div>
-
-
-        <section class="section">
-          <h2>Your store management centre</h2>
-          <p>
-            Your administrator access has been verified.
-            Product management, inventory, orders, customers
-            and website controls will be connected in the next stages.
-          </p>
-        </section>
-      </div>
 
   
 <!-- PRODUCTS WORKSPACE -->
