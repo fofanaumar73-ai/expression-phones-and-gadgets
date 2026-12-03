@@ -2031,19 +2031,38 @@ async function loadProducts() {
 }
 
 function renderCategoryFilter() {
-  const filter = document.getElementById("productCategoryFilter");
-  const selectedValue = filter.value;
+    const filter = document.getElementById("productCategoryFilter");
+    const productCategory = document.getElementById("newProductCategory");
 
-  filter.innerHTML = `
-    <option value="">All Categories</option>
-    ${categoryRecords.map(category => `
-      <option value="${escapeHTML(category.id)}">
-        ${escapeHTML(category.name)}
-      </option>
-    `).join("")}
-  `;
+    // Preserve the currently selected values
+    const selectedFilter = filter?.value || "";
+    const selectedProductCategory = productCategory?.value || "";
 
-  filter.value = selectedValue;
+    // Populate inventory category filter
+    if (filter) {
+        filter.innerHTML = `
+            <option value="">All Categories</option>
+            ${categoryRecords.map(category => `
+                <option value="${category.id}">
+                    ${category.name}
+                </option>
+            `).join("")}
+        `;
+        filter.value = selectedFilter;
+    }
+
+    // Populate Add Product category dropdown
+    if (productCategory) {
+        productCategory.innerHTML = `
+            <option value="">Select a category</option>
+            ${categoryRecords.map(category => `
+                <option value="${category.id}">
+                    ${category.name}
+                </option>
+            `).join("")}
+        `;
+        productCategory.value = selectedProductCategory;
+    }
 }
 
 function renderProductStats() {
