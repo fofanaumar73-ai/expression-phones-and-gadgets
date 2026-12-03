@@ -2212,8 +2212,98 @@ openAddProduct.addEventListener("click", showAddProductForm);
 closeAddProduct.addEventListener("click", hideAddProductForm);
 
 cancelAddProduct.addEventListener("click", hideAddProductForm);
+    
 
+// ===== PRODUCT IMAGE SELECTION & PREVIEW =====
 
+const productImageInput = document.getElementById("newProductImages");
+const productImagePreview = document.getElementById("productImagePreview");
+
+let selectedProductImages = [];
+
+const allowedImageTypes = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif"
+];
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5 MB
+
+function syncProductImageInput() {
+  const dataTransfer = new DataTransfer();
+
+  selectedProductImages.forEach(file => {
+    dataTransfer.items.add(file);
+  });
+
+  productImageInput.files = dataTransfer.files;
+}
+
+function renderProductImagePreview() {
+  // Release old preview URLs
+  productImagePreview.querySelectorAll("img").forEach(img => {
+    if (img.dataset.previewUrl) {
+      URL.revokeObjectURL(img.dataset.previewUrl);
+    }
+  });
+
+  productImagePreview.innerHTML = "";
+
+  selectedProductImages.forEach((file, index) => {
+    const imageURL = URL.createObjectURL(file);
+
+    const preview = document.createElement("div");
+    preview.className = "preview-image";
+
+    const image = document.createElement("img");
+    image.src = imageURL;
+    image.alt = file.name;
+    image.dataset.previewUrl = imageURL;
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "×";
+    removeButton.title = "Remove image";
+    removeButton.setAttribute("aria-label", `Remove ${file.name}`);
+
+    removeButton.addEventListener("click", () => {
+      selectedProductImages.splice(index, 1);
+
+      syncProductImageInput();
+      renderProductImagePreview();
+    });
+
+    preview.appendChild(image);
+    preview.appendChild(removeButton);
+
+    productImagePreview.appendChild(preview);
+  });
+}
+
+productImageInput.addEventListener("change", event => {
+  const files = Array.from(event.target.files || []);
+  const acceptedFiles = [];
+
+  files.forEach(file => {
+    if (!allowedImageTypes.includes(file.type)) {
+      alert(`${file.name} is not a supported image format.`);
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+      alert(`${file.name} exceeds the 5 MB image limit.`);
+      return;
+    }
+
+    acceptedFiles.push(file);
+  });
+
+  selectedProductImages.push(...acceptedFiles);
+
+  syncProductImageInput();
+  renderProductImagePreview();
+});
 
     
 // ===== MOBILE SIDEBAR =====
