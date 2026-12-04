@@ -4429,25 +4429,116 @@ function saveCart() {
   }
 }
 
-// Add product
+
+// ADD PRODUCT TO CART
 function addToCart(productId, button) {
-  const product = products.find(item => item.id === productId);
+  productId = String(productId);
 
-  if (!product) return;
+  const product = products.find(
+    item => String(item.id) === productId
+  );
 
-  const existingItem = cart.find(item => item.id === productId);
+  if (!product) {
+    console.error("Product not found:", productId);
+    return;
+  }
+
+  if (product.stockQuantity <= 0) {
+    alert("Sorry, this product is currently out of stock.");
+    return;
+  }
+
+  const existingItem = cart.find(
+    item => String(item.id) === productId
+  );
+
+  const currentQuantity = existingItem
+    ? existingItem.quantity
+    : 0;
+
+  if (currentQuantity >= product.stockQuantity) {
+    alert("You have added all the available stock for this product.");
+    return;
+  }
 
   if (existingItem) {
     existingItem.quantity += 1;
   } else {
     cart.push({
-      ...product,
+      id: product.id,
+      name: product.name,
+      image: product.image,
+      category: product.category,
+      price: product.price,
       quantity: 1
     });
   }
 
   saveCart();
   renderCart();
+
+  if (button) {
+    const originalText = button.textContent;
+    button.textContent = "ADDED ✓";
+
+    setTimeout(() => {
+      button.textContent = originalText;
+    }, 1000);
+  }
+}
+
+
+// UPDATE CART QUANTITY
+function updateCartQuantity(productId, change) {
+  productId = String(productId);
+
+  const item = cart.find(
+    product => String(product.id) === productId
+  );
+
+  if (!item) return;
+
+  const liveProduct = products.find(
+    product => String(product.id) === productId
+  );
+
+  if (!liveProduct) {
+    alert("This product is no longer available.");
+    removeFromCart(productId);
+    return;
+  }
+
+  const newQuantity = item.quantity + change;
+
+  if (newQuantity <= 0) {
+    removeFromCart(productId);
+    return;
+  }
+
+  if (newQuantity > liveProduct.stockQuantity) {
+    alert("Sorry, only " + liveProduct.stockQuantity + " unit(s) are available.");
+    return;
+  }
+
+  item.quantity = newQuantity;
+
+  saveCart();
+  renderCart();
+}
+
+
+// REMOVE PRODUCT FROM CART
+function removeFromCart(productId) {
+  productId = String(productId);
+
+  cart = cart.filter(
+    item => String(item.id) !== productId
+  );
+
+  saveCart();
+  renderCart();
+}
+
 
   // Small confirmation without interrupting shopping
   
