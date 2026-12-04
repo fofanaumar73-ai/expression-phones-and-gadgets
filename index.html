@@ -4632,15 +4632,28 @@ function saveWishlist() {
 }
 
 
-// ADD OR REMOVE A PRODUCT
 
 function toggleWishlist(productId) {
-  const product = products.find(item => item.id === productId);
+  // Ensure IDs use the same format
+  productId = String(productId);
 
-  if (!product) return;
+  const product = products.find(
+    item => String(item.id) === productId
+  );
 
-  if (wishlist.includes(productId)) {
-    wishlist = wishlist.filter(id => id !== productId);
+  if (!product) {
+    console.error("Wishlist error: Product not found", productId);
+    return;
+  }
+
+  const alreadySaved = wishlist.some(
+    id => String(id) === productId
+  );
+
+  if (alreadySaved) {
+    wishlist = wishlist.filter(
+      id => String(id) !== productId
+    );
   } else {
     wishlist.push(productId);
   }
@@ -4650,7 +4663,13 @@ function toggleWishlist(productId) {
   renderProducts();
   renderWishlist();
   updateWishlistCount();
+
+  console.log(
+    alreadySaved ? "Product removed from wishlist:" : "Product added to wishlist:",
+    product.name
+  );
 }
+
 
 
 // DISPLAY SAVED PRODUCTS
