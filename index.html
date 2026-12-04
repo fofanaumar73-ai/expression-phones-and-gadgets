@@ -4196,7 +4196,7 @@ function formatPrice(price) {
 // PRODUCT CARD
 
 function createProductCard(product) {
-  const productId = JSON.stringify(product.id);
+  const productId = String(product.id);
   const productImage = product.image || "assets/product-placeholder.png";
   const isOutOfStock = product.stockQuantity <= 0;
   const isSaved = wishlist.includes(product.id);
@@ -4214,7 +4214,7 @@ function createProductCard(product) {
 
         <button
           class="wishlist-button ${isSaved ? "selected" : ""}"
-          onclick="toggleWishlist(${productId})"
+          onclick="toggleWishlist('${productId}')"
           aria-label="${isSaved ? "Remove" : "Add"} ${product.name} ${isSaved ? "from" : "to"} wishlist"
         >
           ${isSaved ? "♥" : "♡"}
@@ -4229,7 +4229,7 @@ function createProductCard(product) {
         <div class="product-actions">
           <button
             class="add-cart-button"
-            onclick="addToCart(${productId}, this)"
+            onclick="addToCart('${productId}', this)"
             ${isOutOfStock ? "disabled" : ""}
           >
             ${isOutOfStock ? "OUT OF STOCK" : "ADD TO BAG"}
@@ -4237,7 +4237,7 @@ function createProductCard(product) {
 
           <button
             class="view-product-button"
-            onclick="viewProduct(${productId})"
+            onclick="viewProduct('${productId}')"
             aria-label="View ${product.name}"
           >
             ↗
