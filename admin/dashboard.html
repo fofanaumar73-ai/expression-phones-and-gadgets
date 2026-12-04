@@ -2306,6 +2306,196 @@ productImageInput.addEventListener("change", event => {
 });
 
     
+// ===== SAVE PRODUCT TO SUPABASE =====
+
+const addProductForm = document.getElementById("addProductForm");
+const saveProductButton = document.getElementById("saveProductButton");
+const addProductMessage = document.getElementById("addProductMessage");
+
+function createProductSlug(name) {
+  const baseSlug = name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  return `${baseSlug}-${crypto.randomUUID().slice(0, 8)}`;
+}
+
+addProductForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!addProductForm.reportValidity()) return;
+
+  const name = document.getElementById("newProductName").value.trim();
+  const categoryId = document.getElementById("newProductCategory").value;
+  const price = Number(document.getElementById("newProductPrice").value);
+  const stock = Number(document.getElementById("newProductStock").value);
+
+  if (!name || !categoryId || !Number.isFinite(price) ||
+      price < 0 || !Number.isInteger(stock) || stock < 0) {
+    addProductMessage.textContent = "Please check your product details.";
+    return;
+  }
+
+  const uploadedPaths = [];
+  let createdProductId = null;
+
+  saveProductButton.disabled = true;
+  saveProductButton.textContent = "Saving Product...";
+  addProductMessage.textContent = "Saving product details...";
+
+  try {
+    // 1. Prepare product information
+
+    const productData = {
+      name,
+      slug: createProductSlug(name),
+      category_id: categoryId,
+      brand: document.getElementById("newProductBrand").value.trim() || null,
+      model: document.getElementById("newProductModel").value.trim() || null,
+      sku: document.getElementById("newProductSKU").value.trim() || null,
+      condition: document.getElementById("newProductCondition").value,
+      description: document.getElementById("newProductDescription").value.trim() || null,
+      price,
+      compare_at_price:
+        document.getElementById("newProductComparePrice").value === ""
+          ? null
+          : Number(document.getElementById("newProductComparePrice").value),
+      stock_quantity: stock,
+      tag: document.getElementById("newProductTag").value || null,
+      status: document.getElementById("newProductStatus").value,
+      is_featured: document.getElementById("newProductFeatured").checked,
+      is_just_landed: document.getElementById("newProductJustLanded").checked
+    };
+
+    if (
+      productData.compare_at_price !== null &&
+      (!Number.isFinite(productData.compare_at_price) ||
+       productData.compare_at_price < 0)
+    ) {
+      throw new Error("Please enter a valid previous price.");
+    }
+
+    // 2. Insert product into Supabase
+
+    const { data: product, error: productError } = await supabaseClient
+      .from("products")
+      .insert(productData)
+      .select()
+      .single();
+
+    if (productError) throw productError;
+
+    createdProductId = product.id;
+
+    // 3. Upload selected images
+
+    const imageRecords = [];
+
+    for (let index = 0; index < selectedProductImages.length; index++) {
+      const file = selectedProductImages[index];
+
+      const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+      const storagePath =
+        `${product.id}/${crypto.randomUUID()}-${safeFileName}`;
+
+      addProductMessage.textContent =
+        `Uploading image ${index + 1} of ${selectedProductImages.length}...`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from("product-images")
+        .upload(storagePath, file, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (uploadError) throw uploadError;
+
+      uploadedPaths.push(storagePath);
+
+      const { data: publicURL } = supabaseClient.storage
+        .from("product-images")
+        .getPublicUrl(storagePath);
+
+      imageRecords.push({
+        product_id: product.id,
+        image_url: publicURL.publicUrl,
+        storage_path: storagePath,
+        alt_text: `${name} product image ${index + 1}`,
+        sort_order: index
+      });
+    }
+
+    // 4. Save image information in product_images
+
+    if (imageRecords.length > 0) {
+      const { error: imageError } = await supabaseClient
+        .from("product_images")
+        .insert(imageRecords);
+
+      if (imageError) throw imageError;
+    }
+
+    // 5. Success
+
+    addProductMessage.textContent = "Product saved successfully!";
+    addProductMessage.style.color = "#65d995";
+
+    // Release preview URLs
+    productImagePreview.querySelectorAll("img").forEach(image => {
+      if (image.dataset.previewUrl) {
+        URL.revokeObjectURL(image.dataset.previewUrl);
+      }
+    });
+
+    selectedProductImages = [];
+    syncProductImageInput();
+    productImagePreview.innerHTML = "";
+
+    addProductForm.reset();
+
+    await loadProducts();
+
+    // Refresh overview statistics too
+    await loadOverview();
+
+    setTimeout(() => {
+      addProductPanel.hidden = true;
+      addProductMessage.textContent = "";
+    }, 1500);
+
+  } catch (error) {
+    console.error("Product saving error:", error);
+
+    // Clean up uploaded files if the save process fails
+    if (uploadedPaths.length > 0) {
+      await supabaseClient.storage
+        .from("product-images")
+        .remove(uploadedPaths);
+    }
+
+    // Remove the product if its image-saving process failed
+    if (createdProductId) {
+      await supabaseClient
+        .from("products")
+        .delete()
+        .eq("id", createdProductId);
+    }
+
+    addProductMessage.style.color = "#ff7479";
+    addProductMessage.textContent =
+      error.message || "Unable to save product. Please try again.";
+
+  } finally {
+    saveProductButton.disabled = false;
+    saveProductButton.textContent = "Save Product";
+  }
+});
+
+
+    
 // ===== MOBILE SIDEBAR =====
 
 const dashboardLayout = document.getElementById("dashboard");
