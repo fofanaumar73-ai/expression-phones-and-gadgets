@@ -4177,11 +4177,9 @@ try {
     localStorage.getItem("expressionPhoneWishlist") || "[]"
   );
 
-  wishlist = Array.isArray(savedWishlist)
-    ? savedWishlist.filter(id =>
-        products.some(product => product.id === id)
-      )
-    : [];
+ wishlist = Array.isArray(savedWishlist)
+  ? savedWishlist
+  : [];
 
 } catch (error) {
   wishlist = [];
@@ -4194,6 +4192,10 @@ function formatPrice(price) {
 
 // PRODUCT CARD
 
+    const productId = JSON.stringify(product.id);
+const productImage = product.image || "assets/product-placeholder.png";
+const isOutOfStock = product.stockQuantity <= 0;
+    
 function createProductCard(product) {
   const isSaved = wishlist.includes(product.id);
 
