@@ -1292,8 +1292,22 @@
   }
 }
 
+    .product-action {
+  margin: 2px;
+}
 
+.delete-product-btn {
+  color: #ff777d;
+  border-color: #633034;
+}
 
+.delete-product-btn:hover {
+  background: #351b1d;
+}
+
+.edit-product-btn:hover {
+  border-color: #e32930;
+}
   </style>
 </head>
 
@@ -2201,9 +2215,21 @@ function renderProductsTable() {
         </td>
 
         <td>
-          <button class="product-action" disabled title="Editing is coming in the next stage">
-            Edit
-          </button>
+         
+<button
+  class="product-action edit-product-btn"
+  data-id="${escapeHTML(product.id)}"
+>
+  Edit
+</button>
+
+<button
+  class="product-action delete-product-btn"
+  data-id="${escapeHTML(product.id)}"
+>
+  Delete
+</button>
+
         </td>
       </tr>
     `;
@@ -2223,6 +2249,99 @@ document.getElementById("productStatusFilter")
 // Refresh inventory
 document.getElementById("refreshProducts")
   .addEventListener("click", loadProducts);
+
+    
+// ===== DELETE PRODUCT =====
+
+document.getElementById("productsTableBody")
+  .addEventListener("click", async (event) => {
+
+    const deleteButton = event.target.closest(".delete-product-btn");
+
+    if (!deleteButton) return;
+
+    const productId = deleteButton.dataset.id;
+
+    const product = productRecords.find(
+      item => item.id === productId
+    );
+
+    if (!product) return;
+
+    const confirmed = confirm(
+      `Are you sure you want to delete "${product.name}"? This action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    deleteButton.disabled = true;
+    deleteButton.textContent = "Deleting...";
+
+    try {
+      // 1. Retrieve associated image records
+
+      const { data: images, error: imagesError } = await supabaseClient
+        .from("product_images")
+        .select("id, storage_path")
+        .eq("product_id", productId);
+
+      if (imagesError) throw imagesError;
+
+      const imageRecords = images || [];
+
+      // 2. Remove uploaded files from Storage
+
+      const storagePaths = imageRecords
+        .map(image => image.storage_path)
+        .filter(Boolean);
+
+      if (storagePaths.length > 0) {
+        const { error: storageError } = await supabaseClient.storage
+          .from("product-images")
+          .remove(storagePaths);
+
+        if (storageError) throw storageError;
+      }
+
+      // 3. Remove image records
+
+      if (imageRecords.length > 0) {
+        const { error: imageDeleteError } = await supabaseClient
+          .from("product_images")
+          .delete()
+          .eq("product_id", productId);
+
+        if (imageDeleteError) throw imageDeleteError;
+      }
+
+      // 4. Remove the product
+
+      const { error: productDeleteError } = await supabaseClient
+        .from("products")
+        .delete()
+        .eq("id", productId);
+
+      if (productDeleteError) throw productDeleteError;
+
+      // 5. Refresh dashboard
+
+      await loadProducts();
+      await loadOverview();
+
+      alert("Product deleted successfully.");
+
+    } catch (error) {
+      console.error("Product deletion error:", error);
+
+      alert(
+        error.message || "Unable to delete product. Please try again."
+      );
+
+      await loadProducts();
+
+    }
+  });
+
 
     
 // ===== ADD PRODUCT FORM CONTROLS =====
