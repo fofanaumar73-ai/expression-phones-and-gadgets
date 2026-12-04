@@ -2023,8 +2023,34 @@ async function loadProducts() {
     console.error("Categories loading error:", categoriesResponse.error);
   }
 
-  productRecords = productsResponse.data || [];
-  categoryRecords = categoriesResponse.data || [];
+ 
+productRecords = productsResponse.data || [];
+
+// Fetch images belonging to these products
+if (productRecords.length > 0) {
+  const productIds = productRecords.map(product => product.id);
+
+  const { data: images, error: imagesError } = await supabaseClient
+    .from("product_images")
+    .select("product_id, image_url, sort_order")
+    .in("product_id", productIds)
+    .order("sort_order", { ascending: true });
+
+  if (imagesError) {
+    console.error("Product images loading error:", imagesError);
+  }
+
+  const imageRecords = images || [];
+
+  productRecords.forEach(product => {
+    product.images = imageRecords.filter(
+      image => image.product_id === product.id
+    );
+  });
+}
+
+categoryRecords = categoriesResponse.data || [];
+
 
   renderCategoryFilter();
   renderProductStats();
@@ -2142,7 +2168,19 @@ function renderProductsTable() {
       <tr>
         <td>
           <div class="product-cell">
-            <div class="product-thumb">▣</div>
+            
+<div class="product-thumb">
+  ${
+    product.images?.length
+      ? `<img
+          src="${escapeHTML(product.images[0].image_url)}"
+          alt="${escapeHTML(product.name)}"
+          loading="lazy"
+        >`
+      : "▣"
+  }
+</div>
+
             <div>
               <div class="product-name">${escapeHTML(product.name)}</div>
               <div class="product-sku">${escapeHTML(product.sku || "No SKU")}</div>
