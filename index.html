@@ -4262,13 +4262,17 @@ function renderProducts() {
   const allContainer =
     document.getElementById("allProducts");
 
-  // HOME: FEATURED PRODUCTS
-  if (featuredContainer) {
-    featuredContainer.innerHTML = products
-      .slice(0, 4)
-      .map(createProductCard)
-      .join("");
-  }
+  
+ // HOME: FEATURED PRODUCTS
+if (featuredContainer) {
+  const featuredProducts = products.filter(
+    product => product.featured === true
+  );
+
+  featuredContainer.innerHTML = featuredProducts.length
+    ? featuredProducts.slice(0, 4).map(createProductCard).join("")
+    : '<div class="catalogue-empty">Featured products will appear here soon.</div>';
+}
 
   // HOME: JUST LANDED
   if (landedContainer) {
