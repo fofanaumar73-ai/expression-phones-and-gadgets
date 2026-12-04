@@ -4015,6 +4015,152 @@ async function testSupabaseConnection() {
 }
 
 testSupabaseConnection();
+
+    
+// =========================================
+// LOAD LIVE PRODUCTS FROM SUPABASE
+// =========================================
+
+async function loadStoreProducts() {
+  const featuredContainer = document.getElementById("featuredProducts");
+  const landedContainer = document.getElementById("justLandedProducts");
+  const allContainer = document.getElementById("allProducts");
+
+  [featuredContainer, landedContainer, allContainer].forEach(container => {
+    if (container) {
+      container.innerHTML =
+        '<div class="catalogue-empty">Loading products...</div>';
+    }
+  });
+
+  try {
+    // 1. Get active products
+    const { data: productData, error: productError } = await supabaseClient
+      .from("products")
+      .select(`
+        id,
+        category_id,
+        name,
+        brand,
+        model,
+        description,
+        condition,
+        price,
+        compare_at_price,
+        stock_quantity,
+        tag,
+        is_featured,
+        is_just_landed,
+        status,
+        created_at
+      `)
+      .eq("status", "active")
+      .order("created_at", { ascending: false });
+
+    if (productError) throw productError;
+
+    const records = productData || [];
+
+    // 2. Get categories
+    const { data: categoryData, error: categoryError } = await supabaseClient
+      .from("categories")
+      .select("id, name");
+
+    if (categoryError) throw categoryError;
+
+    const categoryMap = new Map(
+      (categoryData || []).map(category => [
+        category.id,
+        category.name
+      ])
+    );
+
+    // 3. Get product images
+    let imageData = [];
+
+    if (records.length) {
+      const productIds = records.map(product => product.id);
+
+      const { data: images, error: imageError } = await supabaseClient
+        .from("product_images")
+        .select("product_id, image_url, sort_order")
+        .in("product_id", productIds)
+        .order("sort_order", { ascending: true });
+
+      if (imageError) throw imageError;
+
+      imageData = images || [];
+    }
+
+    // 4. Convert Supabase records into the format used by your storefront
+    products = records.map(product => {
+      const productImages = imageData.filter(
+        image => image.product_id === product.id
+      );
+
+      const categoryName =
+        categoryMap.get(product.category_id) || "Other";
+
+      let productTag = "";
+
+      if (product.is_just_landed) {
+        productTag = "JUST LANDED";
+      } else if (product.is_featured) {
+        productTag = "FEATURED";
+      } else if (product.tag && product.tag !== "none") {
+        productTag = product.tag.toUpperCase();
+      }
+
+      return {
+        id: product.id,
+        name: product.name,
+        category: categoryName,
+        brand: product.brand || "",
+        model: product.model || "",
+        description: product.description || "",
+        condition: product.condition || "",
+        price: Number(product.price) || 0,
+        compareAtPrice: Number(product.compare_at_price) || 0,
+        stockQuantity: Number(product.stock_quantity) || 0,
+        tag: productTag,
+        justLanded: product.is_just_landed === true,
+        featured: product.is_featured === true,
+        image: productImages[0]?.image_url || "",
+        images: productImages
+      };
+    });
+
+    // 5. Remove wishlist entries for products that no longer exist
+    wishlist = wishlist.filter(id =>
+      products.some(product => product.id === id)
+    );
+
+    saveWishlist();
+
+    // 6. Refresh the storefront
+    renderProducts();
+    renderWishlist();
+    updateWishlistCount();
+    renderCart();
+
+    console.log("Live products loaded:", products);
+
+  } catch (error) {
+    console.error("Product loading error:", error);
+
+    const errorMessage = `
+      <div class="catalogue-empty">
+        We couldn't load products right now.
+        Please refresh the page or try again shortly.
+      </div>
+    `;
+
+    [featuredContainer, landedContainer, allContainer].forEach(container => {
+      if (container) container.innerHTML = errorMessage;
+    });
+  }
+}
+
   let products = [];
 
 
