@@ -4212,7 +4212,7 @@ function createProductCard(product) {
 
         <button
           class="wishlist-button ${isSaved ? "selected" : ""}"
-          onclick="toggleWishlist(${product.id})"
+          onclick="toggleWishlist(${productId})"
           aria-label="${isSaved ? "Remove" : "Add"} ${product.name} ${isSaved ? "from" : "to"} wishlist"
         >
           ${isSaved ? "♥" : "♡"}
@@ -4226,15 +4226,16 @@ function createProductCard(product) {
 
         <div class="product-actions">
           <button
-            class="add-cart-button"
-            onclick="addToCart(${product.id}, this)"
-          >
-            ADD TO BAG
-          </button>
+  class="add-cart-button"
+  onclick="addToCart(${productId}, this)"
+  ${isOutOfStock ? "disabled" : ""}
+>
+  ${isOutOfStock ? "OUT OF STOCK" : "ADD TO BAG"}
+</button>
 
           <button
             class="view-product-button"
-            onclick="viewProduct(${product.id})"
+            onclick="viewProduct(${productId})"
             aria-label="View ${product.name}"
           >
             ↗
@@ -4823,11 +4824,14 @@ function contactWhatsApp(service) {
   window.open(whatsappURL, "_blank", "noopener,noreferrer");
 }
 
-// INITIALISE PRODUCTS
+// INITIALISE STORE
 
 renderProducts();
 renderWishlist();
 updateWishlistCount();
+renderCart();
+
+loadStoreProducts();
 
 // SPLASH SCREEN
 
