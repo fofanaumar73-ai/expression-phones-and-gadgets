@@ -4192,11 +4192,13 @@ function formatPrice(price) {
 
 // PRODUCT CARD
 
-    const productId = JSON.stringify(product.id);
-const productImage = product.image || "assets/product-placeholder.png";
-const isOutOfStock = product.stockQuantity <= 0;
-    
+   
+// PRODUCT CARD
+
 function createProductCard(product) {
+  const productId = JSON.stringify(product.id);
+  const productImage = product.image || "assets/product-placeholder.png";
+  const isOutOfStock = product.stockQuantity <= 0;
   const isSaved = wishlist.includes(product.id);
 
   return `
@@ -4208,7 +4210,7 @@ function createProductCard(product) {
           loading="lazy"
         >
 
-        <span class="product-tag">${product.tag}</span>
+        ${product.tag ? `<span class="product-tag">${product.tag}</span>` : ""}
 
         <button
           class="wishlist-button ${isSaved ? "selected" : ""}"
@@ -4226,12 +4228,12 @@ function createProductCard(product) {
 
         <div class="product-actions">
           <button
-  class="add-cart-button"
-  onclick="addToCart(${productId}, this)"
-  ${isOutOfStock ? "disabled" : ""}
->
-  ${isOutOfStock ? "OUT OF STOCK" : "ADD TO BAG"}
-</button>
+            class="add-cart-button"
+            onclick="addToCart(${productId}, this)"
+            ${isOutOfStock ? "disabled" : ""}
+          >
+            ${isOutOfStock ? "OUT OF STOCK" : "ADD TO BAG"}
+          </button>
 
           <button
             class="view-product-button"
@@ -4245,6 +4247,7 @@ function createProductCard(product) {
     </article>
   `;
 }
+
 
 // DISPLAY PRODUCTS
 
