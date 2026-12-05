@@ -4539,20 +4539,6 @@ function removeFromCart(productId) {
   renderCart();
 }
 
-
-  // Small confirmation without interrupting shopping
-  
-
-  if (button) {
-    const originalText = button.textContent;
-    button.textContent = "ADDED ✓";
-
-    setTimeout(() => {
-      button.textContent = originalText;
-    }, 1000);
-  }
-}
-
 // Remove product
 function removeFromCart(productId) {
   cart = cart.filter(item => item.id !== productId);
