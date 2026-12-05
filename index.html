@@ -4553,23 +4553,6 @@ function removeFromCart(productId) {
   }
 }
 
-// Change quantity
-function updateCartQuantity(productId, change) {
-  const item = cart.find(product => product.id === productId);
-
-  if (!item) return;
-
-  item.quantity += change;
-
-  if (item.quantity <= 0) {
-    removeFromCart(productId);
-    return;
-  }
-
-  saveCart();
-  renderCart();
-}
-
 // Remove product
 function removeFromCart(productId) {
   cart = cart.filter(item => item.id !== productId);
