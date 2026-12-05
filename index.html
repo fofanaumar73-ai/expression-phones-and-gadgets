@@ -3542,6 +3542,69 @@ body > .screen {
   }
 }
 
+    
+.account-logged-in {
+  margin-top: 25px;
+  padding: 22px;
+  border: 1px solid rgba(227,41,48,.25);
+  border-radius: 18px;
+  background: rgba(255,255,255,.025);
+}
+
+.account-logged-in[hidden] {
+  display: none !important;
+}
+
+.account-welcome-mark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 15px;
+  color: white;
+  background: #e32930;
+  font-size: 22px;
+}
+
+.account-logged-in h3 {
+  color: white;
+  font-size: 20px;
+}
+
+.account-logged-in-intro {
+  margin-top: 7px;
+  color: #92939d;
+  font-size: 12px;
+}
+
+.account-profile-details {
+  display: grid;
+  gap: 15px;
+  margin: 24px 0;
+}
+
+.account-profile-details div {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.account-profile-details span {
+  color: #92939d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.account-profile-details strong {
+  color: white;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+
   </style>
 </head>
 
@@ -4260,6 +4323,38 @@ body > .screen {
       </form>
 
       <div id="accountMessage" class="account-message" role="status" aria-live="polite"></div>
+
+      <div id="accountLoggedInPanel" class="account-logged-in" hidden>
+
+  <div class="account-welcome-mark">✓</div>
+
+  <h3>You're signed in.</h3>
+  <p class="account-logged-in-intro">
+    Welcome to your Expression Phone account.
+  </p>
+
+  <div class="account-profile-details">
+    <div>
+      <span>FULL NAME</span>
+      <strong id="customerProfileName">Customer</strong>
+    </div>
+
+    <div>
+      <span>EMAIL ADDRESS</span>
+      <strong id="customerProfileEmail">—</strong>
+    </div>
+
+    <div>
+      <span>PHONE NUMBER</span>
+      <strong id="customerProfilePhone">—</strong>
+    </div>
+  </div>
+
+  <button type="button" class="account-submit-button" id="signOutButton">
+    SIGN OUT <span>→</span>
+  </button>
+
+</div>
 
       <p class="account-security-note">
         <span>◈</span>
@@ -5296,6 +5391,321 @@ function showAccountForm(form) {
   message.textContent = "";
   message.classList.remove("visible");
 }
+
+
+    
+// =========================================
+// CUSTOMER AUTHENTICATION
+// =========================================
+
+const accountSignInForm = document.getElementById("accountSignInForm");
+const accountSignUpForm = document.getElementById("accountSignUpForm");
+
+const signInButton = document.getElementById("signInButton");
+const signUpButton = document.getElementById("signUpButton");
+const forgotPasswordButton = document.getElementById("forgotPasswordButton");
+const signOutButton = document.getElementById("signOutButton");
+
+const accountMessage = document.getElementById("accountMessage");
+const accountLoggedInPanel = document.getElementById("accountLoggedInPanel");
+
+const accountSecurityNote = document.querySelector(".account-security-note");
+
+function setAccountMessage(message, type = "info") {
+  accountMessage.textContent = message;
+  accountMessage.classList.add("visible");
+
+  accountMessage.style.color =
+    type === "error" ? "#ff7278" :
+    type === "success" ? "#65d69a" :
+    "#c4c5cd";
+}
+
+function setAuthLoading(button, loading, originalText) {
+  button.disabled = loading;
+  button.style.opacity = loading ? ".65" : "1";
+  button.style.cursor = loading ? "wait" : "pointer";
+
+  button.innerHTML = loading
+    ? "PLEASE WAIT..."
+    : originalText;
+}
+
+
+// DISPLAY SIGNED-IN CUSTOMER
+
+async function renderCustomerAccount(user) {
+  if (!user) return;
+
+  const nameElement = document.getElementById("customerProfileName");
+  const emailElement = document.getElementById("customerProfileEmail");
+  const phoneElement = document.getElementById("customerProfilePhone");
+
+  let fullName = user.user_metadata?.full_name || "Customer";
+  let phone = user.user_metadata?.phone || "Not provided";
+
+  // Retrieve the customer's profile from Supabase.
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("full_name, phone")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.warn("Customer profile could not be loaded:", error.message);
+  }
+
+  if (profile) {
+    fullName = profile.full_name || fullName;
+    phone = profile.phone || phone;
+  }
+
+  nameElement.textContent = fullName;
+  emailElement.textContent = user.email || "Not available";
+  phoneElement.textContent = phone;
+
+  accountSignInForm.hidden = true;
+  accountSignUpForm.hidden = true;
+  accountLoggedInPanel.hidden = false;
+
+  document.getElementById("accountFormTitle").textContent =
+    "Your account.";
+
+  document.getElementById("accountFormSubtitle").textContent =
+    "You're connected to Expression Phone.";
+
+  accountSecurityNote.hidden = true;
+
+  accountMessage.textContent = "";
+  accountMessage.classList.remove("visible");
+}
+
+
+// CUSTOMER REGISTRATION
+
+accountSignUpForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const fullName = document.getElementById("signUpName").value.trim();
+  const email = document.getElementById("signUpEmail").value.trim();
+  const phone = document.getElementById("signUpPhone").value.trim();
+
+  const password = document.getElementById("signUpPassword").value;
+  const confirmPassword = document.getElementById("signUpConfirmPassword").value;
+
+  if (password.length < 8) {
+    setAccountMessage("Your password must contain at least 8 characters.", "error");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    setAccountMessage("Your passwords do not match.", "error");
+    return;
+  }
+
+  const originalText = "CREATE ACCOUNT <span>→</span>";
+
+  setAuthLoading(signUpButton, true, originalText);
+  setAccountMessage("Creating your account...");
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+          phone: phone
+        },
+        emailRedirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if (error) throw error;
+
+    accountSignUpForm.reset();
+
+    if (data.session && data.user) {
+      await renderCustomerAccount(data.user);
+
+      setAccountMessage("Your account was created successfully.", "success");
+      navigate("account");
+
+    } else {
+      showAccountForm("signin");
+
+      setAccountMessage(
+        "Registration successful! Please check your email and confirm your address before signing in.",
+        "success"
+      );
+    }
+
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    setAccountMessage(
+      error.message || "We couldn't create your account. Please try again.",
+      "error"
+    );
+
+  } finally {
+    setAuthLoading(signUpButton, false, originalText);
+  }
+});
+
+
+// CUSTOMER SIGN IN
+
+accountSignInForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const email = document.getElementById("signInEmail").value.trim();
+  const password = document.getElementById("signInPassword").value;
+
+  const originalText = "SIGN IN <span>→</span>";
+
+  setAuthLoading(signInButton, true, originalText);
+  setAccountMessage("Signing you in...");
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await renderCustomerAccount(data.user);
+
+    accountSignInForm.reset();
+
+    setAccountMessage("Welcome back!", "success");
+    navigate("account");
+
+  } catch (error) {
+    console.error("Sign-in error:", error);
+
+    setAccountMessage(
+      error.message || "Unable to sign in. Please check your details.",
+      "error"
+    );
+
+  } finally {
+    setAuthLoading(signInButton, false, originalText);
+  }
+});
+
+
+// PASSWORD RECOVERY
+
+forgotPasswordButton.addEventListener("click", async () => {
+  const email = document.getElementById("signInEmail").value.trim();
+
+  if (!email) {
+    setAccountMessage("Enter your email address first.", "error");
+    document.getElementById("signInEmail").focus();
+    return;
+  }
+
+  forgotPasswordButton.disabled = true;
+  setAccountMessage("Sending password recovery email...");
+
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(
+      email,
+      {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    );
+
+    if (error) throw error;
+
+    setAccountMessage(
+      "If an account exists for that email, a password recovery link will be sent.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error("Password recovery error:", error);
+
+    setAccountMessage(
+      error.message || "Unable to send the recovery email.",
+      "error"
+    );
+
+  } finally {
+    forgotPasswordButton.disabled = false;
+  }
+});
+
+
+// CUSTOMER SIGN OUT
+
+signOutButton.addEventListener("click", async () => {
+  signOutButton.disabled = true;
+
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    accountLoggedInPanel.hidden = true;
+    accountSecurityNote.hidden = false;
+
+    accountSignInForm.reset();
+
+    showAccountForm("signin");
+    setAccountMessage("You have signed out successfully.", "success");
+
+  } catch (error) {
+    console.error("Sign-out error:", error);
+
+    setAccountMessage(
+      error.message || "Unable to sign out. Please try again.",
+      "error"
+    );
+
+  } finally {
+    signOutButton.disabled = false;
+  }
+});
+
+
+// RESTORE CUSTOMER SESSION ON PAGE RELOAD
+
+async function restoreCustomerSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error("Session restoration error:", error);
+    return;
+  }
+
+  if (data.session?.user) {
+    await renderCustomerAccount(data.session.user);
+  }
+}
+
+restoreCustomerSession();
+
+
+// WATCH AUTHENTICATION CHANGES
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") {
+    accountLoggedInPanel.hidden = true;
+    accountSecurityNote.hidden = false;
+    showAccountForm("signin");
+    return;
+  }
+
+  if (event === "SIGNED_IN" && session?.user) {
+    // Run after the auth callback completes.
+    window.setTimeout(() => {
+      renderCustomerAccount(session.user);
+    }, 0);
+  }
+});
 
 
     // EXPRESSION PHONE WHATSAPP SERVICES
