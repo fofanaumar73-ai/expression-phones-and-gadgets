@@ -5270,6 +5270,34 @@ function navigate(screen) {
   });
 }
 
+    
+// SWITCH BETWEEN SIGN IN AND CREATE ACCOUNT
+
+function showAccountForm(form) {
+  const signInForm = document.getElementById("accountSignInForm");
+  const signUpForm = document.getElementById("accountSignUpForm");
+  const title = document.getElementById("accountFormTitle");
+  const subtitle = document.getElementById("accountFormSubtitle");
+  const message = document.getElementById("accountMessage");
+
+  if (!signInForm || !signUpForm) return;
+
+  signInForm.hidden = form !== "signin";
+  signUpForm.hidden = form !== "signup";
+
+  title.textContent = form === "signup"
+    ? "Create your account."
+    : "Welcome back.";
+
+  subtitle.textContent = form === "signup"
+    ? "Join Expression Phone and start shopping."
+    : "Sign in to continue to your account.";
+
+  message.textContent = "";
+  message.classList.remove("visible");
+}
+
+
     // EXPRESSION PHONE WHATSAPP SERVICES
 
 const EXPRESSION_WHATSAPP_NUMBER = "2347044021480";
