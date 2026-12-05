@@ -4133,8 +4133,65 @@ renderStoreCategories();
   }
 }
 
-  let products = [];
-    let storeCategories = [];
+  // RENDER DYNAMIC STORE CATEGORIES
+
+function renderStoreCategories() {
+  const homeContainer = document.getElementById("homeCategories");
+  const filterContainer = document.getElementById("catalogueFilters");
+
+  const fallbackImages = {
+    smartphones: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=85",
+    accessories: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600&q=85",
+    smartwatches: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=85",
+    tablets: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=85"
+  };
+
+  const escapeHTML = value =>
+    String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
+
+  // HOMEPAGE CATEGORY CARDS
+  if (homeContainer) {
+    homeContainer.innerHTML = storeCategories.length
+      ? storeCategories.map(category => {
+          const name = escapeHTML(category.name);
+          const image = category.image_url ||
+            fallbackImages[String(category.slug || category.name).toLowerCase()] ||
+            "";
+
+          return `
+            <div class="category" data-category="${name}">
+              ${image ? `<img src="${escapeHTML(image)}" alt="${name}" loading="lazy">` : ""}
+              <p>${name}</p>
+            </div>
+          `;
+        }).join("")
+      : '<div class="catalogue-empty">No categories available yet.</div>';
+  }
+
+  // EXPLORE CATEGORY FILTERS
+  if (filterContainer) {
+    filterContainer.innerHTML = `
+      <button class="filter-button ${activeFilter === "All" ? "active" : ""}"
+        data-filter="All">
+        All products
+      </button>
+
+      ${storeCategories.map(category => `
+        <button
+          class="filter-button ${activeFilter === category.name ? "active" : ""}"
+          data-filter="${escapeHTML(category.name)}">
+          ${escapeHTML(category.name)}
+        </button>
+      `).join("")}
+    `;
+  }
+}
 
 
 let activeFilter = "All";
