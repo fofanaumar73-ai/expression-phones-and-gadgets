@@ -4420,17 +4420,17 @@ document.getElementById("productSort")?.addEventListener("change", event => {
 });
 
 
-// CATEGORY CARDS ON HOME
+// DYNAMIC HOMEPAGE CATEGORY CLICKS
 
-document.querySelectorAll(".category").forEach(category => {
-  category.style.cursor = "pointer";
+document.getElementById("homeCategories")?.addEventListener("click", event => {
+  const category = event.target.closest(".category");
 
-  category.addEventListener("click", () => {
-    const categoryName = category.querySelector("p")?.textContent.trim();
+  if (!category) return;
 
-    navigate("explore");
-    filterProducts(categoryName || "All");
-  });
+  const categoryName = category.dataset.category;
+
+  navigate("explore");
+  filterProducts(categoryName);
 });
 
 
