@@ -4027,12 +4027,18 @@ async function loadStoreProducts() {
 
     const records = productData || [];
 
-    // 2. Get categories
-    const { data: categoryData, error: categoryError } = await supabaseClient
-      .from("categories")
-      .select("id, name");
+   // 2. Get active categories
+const { data: categoryData, error: categoryError } = await supabaseClient
+  .from("categories")
+  .select("id, name, image_url, sort_order, is_active")
+  .eq("is_active", true)
+  .order("sort_order", { ascending: true });
 
-    if (categoryError) throw categoryError;
+if (categoryError) throw categoryError;
+
+storeCategories = categoryData || [];
+
+renderStoreCategories();
 
     const categoryMap = new Map(
       (categoryData || []).map(category => [
