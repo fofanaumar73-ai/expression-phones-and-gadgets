@@ -4281,8 +4281,8 @@ if (featuredContainer) {
     );
 
     landedContainer.innerHTML = landedProducts.length
-      ? landedProducts.map(createProductCard).join("")
-      : '<div class="catalogue-empty">New arrivals will appear here soon.</div>';
+  ? landedProducts.slice(0, 8).map(createProductCard).join("")
+  : '<div class="catalogue-empty">New arrivals will appear here soon.</div>';
   }
 
   // EXPLORE: CATEGORY + SEARCH + SORT
