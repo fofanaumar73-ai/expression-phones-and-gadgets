@@ -3306,6 +3306,242 @@ body > .screen {
     font-size: 8px;
   }
 }
+
+    
+/* ================= CUSTOMER ACCOUNT ================= */
+
+.account-page {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.account-heading {
+  margin-bottom: 30px;
+}
+
+.account-heading h1 {
+  color: white;
+  font-size: clamp(35px, 5vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.account-heading h1 span {
+  color: var(--silver);
+}
+
+.account-heading > p:last-child {
+  max-width: 460px;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.account-auth-card {
+  width: 100%;
+  max-width: 490px;
+  margin: 0 auto;
+  padding: 32px;
+
+  border: 1px solid var(--border);
+  border-radius: 25px;
+
+  background:
+    radial-gradient(circle at 100% 0%, rgba(227,41,48,.10), transparent 42%),
+    linear-gradient(145deg, #19191e, #101013);
+
+  box-shadow: var(--shadow);
+}
+
+.account-brand-mark {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 22px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--border-red);
+  border-radius: 15px;
+
+  color: white;
+  background: var(--red-soft);
+
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.account-auth-heading {
+  margin-bottom: 25px;
+}
+
+.account-auth-heading h2 {
+  color: white;
+  font-size: 25px;
+  letter-spacing: -.8px;
+}
+
+.account-auth-heading p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.account-form[hidden] {
+  display: none;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-field label {
+  color: var(--silver);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.account-field input {
+  width: 100%;
+  min-height: 49px;
+  padding: 0 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  outline: none;
+  color: white;
+  background: rgba(255,255,255,.035);
+
+  font-size: 12px;
+  transition: border-color .25s, box-shadow .25s;
+}
+
+.account-field input::placeholder {
+  color: var(--muted-2);
+}
+
+.account-field input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px var(--red-soft);
+}
+
+.account-forgot-button {
+  align-self: flex-end;
+  margin-top: -5px;
+
+  border: 0;
+  color: #ff777d;
+  background: none;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.account-submit-button {
+  width: 100%;
+  min-height: 51px;
+  margin-top: 5px;
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 13px;
+
+  color: white;
+  background: linear-gradient(130deg, #f13c44, #c71923 65%, #a80f19);
+
+  box-shadow: 0 8px 24px rgba(227,41,48,.20);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  transition: .25s;
+}
+
+.account-submit-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.account-switch-text {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.account-switch-text button {
+  border: 0;
+  color: #ff777d;
+  background: none;
+  font-size: inherit;
+  font-weight: 800;
+}
+
+.account-message {
+  display: none;
+  margin-top: 18px;
+  padding: 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 11px;
+
+  color: var(--silver);
+  background: rgba(255,255,255,.035);
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.account-message.visible {
+  display: block;
+}
+
+.account-security-note {
+  margin-top: 23px;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.account-security-note span {
+  margin-right: 5px;
+  color: var(--red-light);
+}
+
+@media (max-width: 600px) {
+  .account-auth-card {
+    padding: 23px 18px;
+    border-radius: 20px;
+  }
+
+  .account-heading h1 {
+    letter-spacing: -1.5px;
+  }
+}
+
   </style>
 </head>
 
@@ -3887,15 +4123,155 @@ body > .screen {
 
 </section>
 
-      <!-- ACCOUNT SCREEN -->
+     
+<!-- ACCOUNT SCREEN -->
+<section class="screen" id="account">
 
-      <section class="screen" id="account">
-        <div class="screen-message">
-          <div class="big-icon">◉</div>
-          <h2>Your account</h2>
-          <p>Your Expression Phone account will appear here.</p>
+  <div class="account-page">
+
+    <div class="account-heading">
+      <p class="welcome">EXPRESSION PHONE MEMBERS</p>
+      <h1>Your account.<br><span>Your experience.</span></h1>
+      <p>Sign in to manage your purchases and enjoy a smoother shopping experience.</p>
+    </div>
+
+    <div class="account-auth-card">
+
+      <div class="account-brand-mark">EP</div>
+
+      <div class="account-auth-heading">
+        <h2 id="accountFormTitle">Welcome back.</h2>
+        <p id="accountFormSubtitle">Sign in to continue to your account.</p>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <form id="accountSignInForm" class="account-form">
+
+        <div class="account-field">
+          <label for="signInEmail">Email address</label>
+          <input
+            type="email"
+            id="signInEmail"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
         </div>
-      </section>
+
+        <div class="account-field">
+          <label for="signInPassword">Password</label>
+          <input
+            type="password"
+            id="signInPassword"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <button class="account-forgot-button" type="button" id="forgotPasswordButton">
+          Forgot password?
+        </button>
+
+        <button class="account-submit-button" type="submit" id="signInButton">
+          SIGN IN <span>→</span>
+        </button>
+
+        <p class="account-switch-text">
+          New to Expression Phone?
+          <button type="button" onclick="showAccountForm('signup')">
+            Create an account
+          </button>
+        </p>
+
+      </form>
+
+      <!-- CREATE ACCOUNT FORM -->
+      <form id="accountSignUpForm" class="account-form" hidden>
+
+        <div class="account-field">
+          <label for="signUpName">Full name</label>
+          <input
+            type="text"
+            id="signUpName"
+            placeholder="Your full name"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="account-field">
+          <label for="signUpEmail">Email address</label>
+          <input
+            type="email"
+            id="signUpEmail"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="account-field">
+          <label for="signUpPhone">Phone number</label>
+          <input
+            type="tel"
+            id="signUpPhone"
+            placeholder="08012345678"
+            autocomplete="tel"
+            required
+          >
+        </div>
+
+        <div class="account-field">
+          <label for="signUpPassword">Create password</label>
+          <input
+            type="password"
+            id="signUpPassword"
+            placeholder="At least 8 characters"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          >
+        </div>
+
+        <div class="account-field">
+          <label for="signUpConfirmPassword">Confirm password</label>
+          <input
+            type="password"
+            id="signUpConfirmPassword"
+            placeholder="Enter password again"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          >
+        </div>
+
+        <button class="account-submit-button" type="submit" id="signUpButton">
+          CREATE ACCOUNT <span>→</span>
+        </button>
+
+        <p class="account-switch-text">
+          Already have an account?
+          <button type="button" onclick="showAccountForm('signin')">
+            Sign in
+          </button>
+        </p>
+
+      </form>
+
+      <div id="accountMessage" class="account-message" role="status" aria-live="polite"></div>
+
+      <p class="account-security-note">
+        <span>◈</span>
+        Your account information is securely protected.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
 
     <!-- BOTTOM NAVIGATION -->
 
