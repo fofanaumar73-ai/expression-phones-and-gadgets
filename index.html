@@ -5689,23 +5689,34 @@ async function restoreCustomerSession() {
 restoreCustomerSession();
 
 
+
 // WATCH AUTHENTICATION CHANGES
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
+
   if (event === "SIGNED_OUT") {
     accountLoggedInPanel.hidden = true;
     accountSecurityNote.hidden = false;
+
     showAccountForm("signin");
     return;
   }
 
   if (event === "SIGNED_IN" && session?.user) {
-    // Run after the auth callback completes.
-    window.setTimeout(() => {
-      renderCustomerAccount(session.user);
+
+    // Wait until Supabase finishes its authentication callback.
+    window.setTimeout(async () => {
+
+      await renderCustomerAccount(session.user);
+
+      // Display the customer dashboard on the same index.html.
+      navigate("account");
+
     }, 0);
   }
+
 });
+
 
 
     // EXPRESSION PHONE WHATSAPP SERVICES
