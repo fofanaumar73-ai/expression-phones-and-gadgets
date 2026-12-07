@@ -6012,7 +6012,9 @@ async function renderCustomerAccount(user) {
   document.getElementById("accountFormSubtitle").textContent =
     "You're connected to Expression Phone.";
 
+ if (accountSecurityNote) {
   accountSecurityNote.hidden = true;
+}
 
   accountMessage.textContent = "";
   accountMessage.classList.remove("visible");
