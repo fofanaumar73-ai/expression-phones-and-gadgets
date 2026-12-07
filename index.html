@@ -6236,13 +6236,16 @@ restoreCustomerSession();
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
 
-  if (event === "SIGNED_OUT") {
-    accountLoggedInPanel.hidden = true;
-    accountSecurityNote.hidden = false;
+ if (event === "SIGNED_OUT") {
+  accountLoggedInPanel.hidden = true;
 
-    showAccountForm("signin");
-    return;
+  if (accountSecurityNote) {
+    accountSecurityNote.hidden = false;
   }
+
+  showAccountForm("signin");
+  return;
+}
 
   if (event === "SIGNED_IN" && session?.user) {
 
