@@ -6190,7 +6190,9 @@ signOutButton.addEventListener("click", async () => {
     if (error) throw error;
 
     accountLoggedInPanel.hidden = true;
-    accountSecurityNote.hidden = false;
+   if (accountSecurityNote) {
+  accountSecurityNote.hidden = false;
+}
 
     accountSignInForm.reset();
 
