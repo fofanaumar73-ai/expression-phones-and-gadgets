@@ -5813,6 +5813,123 @@ function showAccountForm(form) {
 }
 
 
+  // ==========================================
+// CUSTOMER DELIVERY ADDRESS
+// ==========================================
+
+async function loadCustomerDeliveryAddress() {
+  const addressMessage = document.getElementById("addressMessage");
+  const addressDisplay = document.getElementById("customerAddressDisplay");
+
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) return;
+
+  const { data: address, error } = await supabaseClient
+    .from("customer_addresses")
+    .select("*")
+    .eq("customer_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Address loading error:", error);
+    if (addressMessage) {
+      addressMessage.textContent = "Could not load your delivery address.";
+    }
+    return;
+  }
+
+  if (!address) {
+    document.getElementById("deliveryRecipient").value = "";
+    document.getElementById("deliveryPhone").value = "";
+    document.getElementById("deliveryAddress").value = "";
+    document.getElementById("deliveryCity").value = "";
+    document.getElementById("deliveryState").value = "";
+    document.getElementById("deliveryLandmark").value = "";
+
+    if (addressDisplay) {
+      addressDisplay.textContent = "You haven't saved a delivery address yet.";
+    }
+    return;
+  }
+
+  // Fill the form with the saved address
+  document.getElementById("deliveryRecipient").value =
+    address.recipient_name || "";
+
+  document.getElementById("deliveryPhone").value =
+    address.phone || "";
+
+  document.getElementById("deliveryAddress").value =
+    address.address_line || "";
+
+  document.getElementById("deliveryCity").value =
+    address.city || "";
+
+  document.getElementById("deliveryState").value =
+    address.state || "";
+
+  document.getElementById("deliveryLandmark").value =
+    address.landmark || "";
+
+  // Display saved address
+  if (addressDisplay) {
+    addressDisplay.textContent =
+      `${address.recipient_name} | ${address.phone} | ` +
+      `${address.address_line}, ${address.city}, ${address.state}` +
+      (address.landmark ? ` | Landmark: ${address.landmark}` : "");
+  }
+}
+
+
+// SAVE OR UPDATE DELIVERY ADDRESS
+document.getElementById("customerAddressForm")
+  ?.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const saveButton = document.getElementById("saveAddressButton");
+    const message = document.getElementById("addressMessage");
+
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      message.textContent = "Please sign in to save your address.";
+      return;
+    }
+
+    const addressData = {
+      customer_id: user.id,
+      recipient_name: document.getElementById("deliveryRecipient").value.trim(),
+      phone: document.getElementById("deliveryPhone").value.trim(),
+      address_line: document.getElementById("deliveryAddress").value.trim(),
+      city: document.getElementById("deliveryCity").value.trim(),
+      state: document.getElementById("deliveryState").value.trim(),
+      landmark: document.getElementById("deliveryLandmark").value.trim()
+    };
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+    message.textContent = "";
+
+    const { error } = await supabaseClient
+      .from("customer_addresses")
+      .upsert(addressData, { onConflict: "customer_id" });
+
+    saveButton.disabled = false;
+    saveButton.textContent = "Save Address";
+
+    if (error) {
+      console.error("Address saving error:", error);
+      message.textContent = "Unable to save address. Please try again.";
+      return;
+    }
+
+    message.textContent = "Delivery address saved successfully!";
+
+    await loadCustomerDeliveryAddress();
+  });  
     
 // =========================================
 // CUSTOMER AUTHENTICATION
