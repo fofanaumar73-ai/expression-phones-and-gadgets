@@ -5726,6 +5726,65 @@ function navigate(screen) {
   });
 }
 
+
+    
+// =========================================
+// CUSTOMER DASHBOARD TAB NAVIGATION
+// =========================================
+
+const customerDashboardTabs = document.querySelectorAll(
+  ".customer-tab"
+);
+
+const customerDashboardViews = {
+  profile: "customerProfileView",
+  address: "customerAddressView",
+  wishlist: "customerWishlistView",
+  tracking: "customerTrackingView",
+  history: "customerHistoryView"
+};
+
+function showCustomerDashboardView(viewName) {
+  const targetId = customerDashboardViews[viewName];
+
+  if (!targetId) return;
+
+  // Hide all dashboard sections.
+  Object.values(customerDashboardViews).forEach(id => {
+    document.getElementById(id)?.classList.remove("active");
+  });
+
+  // Show selected section.
+  document.getElementById(targetId)?.classList.add("active");
+
+  // Update selected tab.
+  customerDashboardTabs.forEach(tab => {
+    tab.classList.toggle(
+      "active",
+      tab.dataset.accountView === viewName
+    );
+  });
+
+  // Refresh the section when opened.
+  if (viewName === "wishlist") {
+    renderCustomerDashboardWishlist();
+  }
+
+  if (viewName === "address") {
+    loadCustomerDeliveryAddress();
+  }
+
+  if (viewName === "tracking" || viewName === "history") {
+    loadCustomerDashboardOrders();
+  }
+}
+
+customerDashboardTabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    showCustomerDashboardView(tab.dataset.accountView);
+  });
+});
+
     
 // SWITCH BETWEEN SIGN IN AND CREATE ACCOUNT
 
