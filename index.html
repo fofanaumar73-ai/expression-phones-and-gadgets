@@ -5540,7 +5540,10 @@ function startCheckout() {
 }
 
 
-// ================= WISHLIST =================
+// ==========================================
+// EXPRESSION PHONE WISHLIST
+// LOCAL STORAGE + SUPABASE SYNC
+// ==========================================
 
 function saveWishlist() {
   try {
@@ -5554,9 +5557,92 @@ function saveWishlist() {
 }
 
 
+// GET CURRENT CUSTOMER
+async function getWishlistUser() {
+  const { data, error } = await supabaseClient.auth.getUser();
 
-function toggleWishlist(productId) {
-  // Ensure IDs use the same format
+  if (error) {
+    console.warn("Could not retrieve wishlist user:", error.message);
+    return null;
+  }
+
+  return data.user || null;
+}
+
+
+// LOAD CUSTOMER WISHLIST FROM SUPABASE
+async function loadCustomerWishlist() {
+  const user = await getWishlistUser();
+
+  if (!user) return;
+
+  const { data, error } = await supabaseClient
+    .from("wishlists")
+    .select("product_id")
+    .eq("user_id", user.id);
+
+  if (error) {
+    console.error("Wishlist loading error:", error);
+    return;
+  }
+
+  wishlist = [...new Set(
+    (data || []).map(item => String(item.product_id))
+  )];
+
+  saveWishlist();
+  renderProducts();
+  renderWishlist();
+  updateWishlistCount();
+}
+
+
+// SYNC GUEST WISHLIST INTO CUSTOMER ACCOUNT
+async function syncCustomerWishlist(user) {
+  if (!user) return;
+
+  const guestWishlist = [...new Set(wishlist.map(String))];
+
+  if (guestWishlist.length) {
+    const { data: existingItems, error: loadError } = await supabaseClient
+      .from("wishlists")
+      .select("product_id")
+      .eq("user_id", user.id);
+
+    if (loadError) {
+      console.error("Could not check existing wishlist:", loadError);
+      return;
+    }
+
+    const existingIds = new Set(
+      (existingItems || []).map(item => String(item.product_id))
+    );
+
+    const newItems = guestWishlist
+      .filter(id => !existingIds.has(id))
+      .map(id => ({
+        user_id: user.id,
+        product_id: id
+      }));
+
+    if (newItems.length) {
+      const { error: insertError } = await supabaseClient
+        .from("wishlists")
+        .insert(newItems);
+
+      if (insertError) {
+        console.error("Wishlist sync error:", insertError);
+        return;
+      }
+    }
+  }
+
+  await loadCustomerWishlist();
+}
+
+
+// ADD OR REMOVE PRODUCT
+async function toggleWishlist(productId) {
   productId = String(productId);
 
   const product = products.find(
@@ -5568,19 +5654,56 @@ function toggleWishlist(productId) {
     return;
   }
 
+  const user = await getWishlistUser();
+
   const alreadySaved = wishlist.some(
     id => String(id) === productId
   );
 
+  // Remove product
   if (alreadySaved) {
     wishlist = wishlist.filter(
       id => String(id) !== productId
     );
-  } else {
-    wishlist.push(productId);
-  }
 
-  saveWishlist();
+    saveWishlist();
+
+    if (user) {
+      const { error } = await supabaseClient
+        .from("wishlists")
+        .delete()
+        .eq("user_id", user.id)
+        .eq("product_id", productId);
+
+      if (error) {
+        console.error("Wishlist removal error:", error);
+        alert("Could not update your account wishlist. Please try again.");
+        await loadCustomerWishlist();
+        return;
+      }
+    }
+
+  } else {
+    // Add product
+    wishlist.push(productId);
+    saveWishlist();
+
+    if (user) {
+      const { error } = await supabaseClient
+        .from("wishlists")
+        .insert({
+          user_id: user.id,
+          product_id: productId
+        });
+
+      if (error) {
+        console.error("Wishlist addition error:", error);
+        alert("Could not save this product to your account. Please try again.");
+        await loadCustomerWishlist();
+        return;
+      }
+    }
+  }
 
   renderProducts();
   renderWishlist();
@@ -5593,9 +5716,7 @@ function toggleWishlist(productId) {
 }
 
 
-
-// DISPLAY SAVED PRODUCTS
-
+// DISPLAY STOREFRONT WISHLIST
 function renderWishlist() {
   const container = document.getElementById("wishlistProducts");
   const countElement = document.getElementById("wishlistItemCount");
@@ -5604,7 +5725,7 @@ function renderWishlist() {
   if (!container) return;
 
   const savedProducts = wishlist
-    .map(id => products.find(product => product.id === id))
+    .map(id => products.find(product => String(product.id) === String(id)))
     .filter(Boolean);
 
   if (countElement) {
@@ -5619,16 +5740,12 @@ function renderWishlist() {
   if (savedProducts.length === 0) {
     container.innerHTML = `
       <div class="wishlist-empty">
-
         <div class="wishlist-empty-icon">♡</div>
-
         <h3>Nothing saved just yet.</h3>
-
         <p>
           When something catches your eye, tap the heart
           icon and it will be waiting for you here.
         </p>
-
         <button
           class="primary-button"
           type="button"
@@ -5636,7 +5753,6 @@ function renderWishlist() {
         >
           EXPLORE PRODUCTS <span>→</span>
         </button>
-
       </div>
     `;
 
@@ -5649,8 +5765,52 @@ function renderWishlist() {
 }
 
 
-// WISHLIST NAVIGATION COUNT
+// CUSTOMER DASHBOARD WISHLIST
+async function renderCustomerDashboardWishlist() {
+  const container = document.getElementById("customerDashboardWishlist");
 
+  if (!container) return;
+
+  container.innerHTML = "<p>Loading your saved products...</p>";
+
+  const user = await getWishlistUser();
+
+  if (!user) {
+    container.innerHTML = "<p>Please sign in to view your wishlist.</p>";
+    return;
+  }
+
+  await loadCustomerWishlist();
+
+  const savedProducts = wishlist
+    .map(id => products.find(product => String(product.id) === String(id)))
+    .filter(Boolean);
+
+  if (!savedProducts.length) {
+    container.innerHTML = `
+      <div class="wishlist-empty">
+        <div class="wishlist-empty-icon">♡</div>
+        <h3>Your wishlist is empty.</h3>
+        <p>Save products you love and find them here later.</p>
+        <button
+          class="primary-button"
+          type="button"
+          onclick="navigate('explore')"
+        >
+          EXPLORE PRODUCTS →
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = savedProducts
+    .map(createProductCard)
+    .join("");
+}
+
+
+// WISHLIST NAVIGATION COUNT
 function updateWishlistCount() {
   const badge = document.getElementById("wishlistNavCount");
 
@@ -5662,8 +5822,7 @@ function updateWishlistCount() {
 
 
 // CLEAR ALL SAVED PRODUCTS
-
-function clearWishlist() {
+async function clearWishlist() {
   if (wishlist.length === 0) return;
 
   const confirmed = confirm(
@@ -5672,11 +5831,27 @@ function clearWishlist() {
 
   if (!confirmed) return;
 
+  const user = await getWishlistUser();
+
+  if (user) {
+    const { error } = await supabaseClient
+      .from("wishlists")
+      .delete()
+      .eq("user_id", user.id);
+
+    if (error) {
+      console.error("Could not clear account wishlist:", error);
+      alert("Your wishlist could not be cleared. Please try again.");
+      return;
+    }
+  }
+
   wishlist = [];
 
   saveWishlist();
   renderProducts();
   renderWishlist();
+  renderCustomerDashboardWishlist();
   updateWishlistCount();
 }
 
