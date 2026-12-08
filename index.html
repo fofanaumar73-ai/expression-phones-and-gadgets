@@ -6180,6 +6180,7 @@ async function renderCustomerAccount(user) {
   accountSignUpForm.hidden = true;
   accountLoggedInPanel.hidden = false;
   showCustomerDashboardView("profile");
+  await syncCustomerWishlist(user);
 
   document.getElementById("accountFormTitle").textContent =
     "Your account.";
